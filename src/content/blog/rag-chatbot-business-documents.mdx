@@ -1,0 +1,75 @@
+---
+title: "RAG chatbot for your business documents: how it works"
+description: "How a RAG chatbot answers questions from your own business documents: indexing, retrieval, answers, keeping it in sync and what to check."
+date: 2026-12-09
+tags:
+  - AI agents
+  - RAG
+cover: /images/blog/rag-chatbot-business-documents/cover.png
+draft: false
+---
+A RAG chatbot answers questions from your own documents by first searching them for the most relevant passages and then asking an AI model to write an answer using only those passages. RAG stands for retrieval-augmented generation. This guide is for business owners and operations leads who want staff or customers to ask questions of manuals, policies or FAQs without reading every file.
+
+## What is a RAG chatbot in plain words?
+
+It is a chatbot that looks things up before it answers. A normal AI model answers from what it learned in training, which may be wrong or out of date for your business. A RAG chatbot searches your files first, so its answers can reflect your actual documents and can point back to them.
+
+## How does a RAG chatbot find the right information?
+
+Your documents are split into small chunks, and each chunk is turned into a list of numbers called an embedding that represents its meaning. These are stored in a vector database. When someone asks a question, the question is turned into an embedding too, and the database returns the chunks with the closest meaning.
+
+## How does it write the answer?
+
+The workflow passes the question and the retrieved chunks to an AI model with an instruction such as: answer only from this material, and say you do not know if the answer is not there. That instruction matters. It reduces made-up answers, though it does not remove them completely, so test with real questions.
+
+## How do I keep the knowledge up to date?
+
+Documents change, and old text in the index causes wrong answers. A good build handles three events: a new file is added, a file is updated and a file is deleted. One of my portfolio builds, a [RAG knowledge-base agent kept in sync with Google Drive](/work/rag-knowledge-base-agent), uses n8n and a Supabase vector store with separate pipelines for upload, update and delete, so answers do not rely on stale text.
+
+## What are the limits of a RAG chatbot?
+
+It is only as good as your documents. Missing, outdated or contradictory files produce weak answers. Scanned images need text extraction first. Tables and long policies can be split badly, so chunking needs testing. It should not make legal, medical or financial decisions on its own.
+
+## How do I handle private or sensitive documents?
+
+Decide who may ask what before you index anything. Keep confidential files out of any public chatbot, check where your AI and database providers store data, and follow your local data protection rules. For internal bots, restrict access to staff.
+
+## How it works: a RAG chatbot step by step
+
+1. Documents in a folder are split into chunks.
+2. Each chunk is converted to an embedding and stored in a vector database.
+3. A user asks a question in the chat.
+4. The question is embedded and the closest chunks are retrieved.
+5. An AI model writes an answer using only those chunks.
+6. The answer is shown, ideally with the source document named.
+
+![Flow diagram of a RAG chatbot: split documents, create embeddings, store them, retrieve matching chunks, write an answer and show the source](/images/blog/rag-chatbot-business-documents/rag-flow.webp)
+
+## What you need before you start
+
+* A set of clean, current documents.
+* A place to store them, such as Google Drive.
+* A vector database such as Supabase with the vector extension.
+* An embedding model and a chat model.
+* A workflow tool such as n8n to connect everything.
+* A list of real questions to test with.
+
+## FAQ
+
+**Is a RAG chatbot the same as training an AI on my data?**
+
+No. Training changes the model. RAG leaves the model as it is and gives it relevant passages at question time. That makes updates much easier, because you change the documents, not the model.
+
+**Will it ever make things up?**
+
+It can. Instructions to answer only from sources and to admit gaps help, as does showing sources. Keep testing and review questions it gets wrong.
+
+**How many documents do I need?**
+
+There is no minimum. A handful of well-written files can work. The quality and freshness of the content matters more than the count.
+
+## Where to go next
+
+If you are new to agents, read [what an AI agent is and what it can do for a small business](/blog/what-is-an-ai-agent-small-business). You can also see my [services](/services).
+
+Want a chatbot built on your own documents? [Book a call](/book).

@@ -44,6 +44,8 @@ An alert that says "Workflow failed" wastes time. Include the client, the workfl
 
 Write a short note for each workflow: what triggers it, what it touches, what the alerts mean, and where the dead-letter table lives. Your future self, or the next developer, will thank you.
 
+![Flow diagram of n8n error handling: a workflow fails, the error trigger fires, the error is logged, you are alerted, then it is retried or fixed and reviewed weekly](/images/blog/n8n-error-handling-workflows/error-flow.webp)
+
 ## A simple test
 
 Before you ship, break the workflow on purpose: send an empty field, revoke a credential, disconnect an app. If you hear about it within a minute and lose no data, it is ready.

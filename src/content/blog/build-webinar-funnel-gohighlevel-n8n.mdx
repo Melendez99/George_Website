@@ -1,0 +1,75 @@
+---
+title: "How to build a webinar funnel with GoHighLevel and n8n"
+description: "How to build a webinar funnel with GoHighLevel and n8n: registration, reminders, attendance tracking, replay and no-show follow-up."
+date: 2026-12-09
+tags:
+  - GoHighLevel
+  - Webinars
+cover: /images/blog/build-webinar-funnel-gohighlevel-n8n/cover.png
+draft: false
+---
+A webinar funnel on GoHighLevel and n8n has five parts: a registration page that creates a contact, reminder emails and texts, attendance tracking from your webinar tool, follow-up for people who attended and a separate sequence for people who did not. GoHighLevel holds the contacts and messages, and n8n connects it to tools such as Zoom. This guide is for coaches, course creators and service businesses that run webinars and want less manual work.
+
+## What does a webinar funnel need?
+
+It needs a way to register, a way to remind, a way to know who showed up and a way to follow up. Without the third part, you cannot tell attendees from no-shows, and every follow-up message is generic. Most funnels fail at attendance tracking and follow-up rather than at the registration page.
+
+## How does registration work?
+
+A form or funnel page in GoHighLevel creates a contact and tags it as registered for a specific webinar. Add the webinar date and a link to join as contact fields, so later messages can use them. Send a confirmation straight away with the date, time and join link, and offer a calendar file.
+
+## What reminders should attendees get?
+
+Send a reminder the day before, a short one a few hours before and one when the webinar starts. Use email and, where you have consent, text. Check your local rules on texting before turning on SMS, and include an unsubscribe option in emails.
+
+## How do I track who attended?
+
+Connect your webinar platform to n8n. After the event, an n8n workflow can pull the attendee list from Zoom or a similar tool, match each person to the GoHighLevel contact by email and add an attended or no-show tag. This tag drives everything that comes next. Your webinar tool must provide attendance data through its API or reports for this to work.
+
+## What follow-up should attendees and no-shows get?
+
+Attendees can receive a thank you, the replay and a clear next step such as booking a call. No-shows can receive the replay and a short sequence over several days. One of my builds, a [webinar funnel on GoHighLevel, Zoom and Twilio](/work/webinar-funnel), used six n8n workflows including a no-show sequence on day 0, 1, 3 and 7. Treat that as an example, not a template, and adjust timing to your audience.
+
+## How do I know the funnel works?
+
+Track four numbers in GoHighLevel or a sheet: registrations, attendance, replay views and calls booked. Compare them across webinars. If attendance is low, fix reminders. If bookings are low, fix the offer and the next step.
+
+## How it works: a webinar funnel end to end
+
+1. A visitor registers and GoHighLevel creates a tagged contact.
+2. A confirmation message goes out with the join link.
+3. Reminder emails and texts run on a schedule before the event.
+4. After the webinar, n8n pulls the attendee list and tags attended or no-show.
+5. Attendees get a thank you and a next step.
+6. No-shows get the replay and a short follow-up sequence.
+
+![Flow diagram of a webinar funnel: register, confirm, remind, track attendance with n8n, follow up attendees and follow up no-shows](/images/blog/build-webinar-funnel-gohighlevel-n8n/webinar-flow.webp)
+
+## What you need before you start
+
+* A GoHighLevel account with email sending and, if you use texting, a phone number.
+* A webinar tool that exposes attendance data, such as Zoom.
+* An n8n account, cloud or self-hosted.
+* Written reminder and follow-up messages.
+* A clear next step to offer after the webinar.
+* Your local rules on email and text consent checked.
+
+## FAQ
+
+**Can GoHighLevel run a webinar funnel without n8n?**
+
+Partly. GoHighLevel handles pages, contacts and messages well. n8n helps when you need attendance data from another tool or custom logic between steps.
+
+**How many reminders are too many?**
+
+Three to four across the lead time is common. Watch unsubscribe and complaint rates, and reduce messages if they rise.
+
+**Should I send the replay to everyone?**
+
+Usually yes, to attendees and no-shows alike, with different wording. People who attended may want to review it, and no-shows need it to catch up.
+
+## Where to go next
+
+For the CRM side, read my [GoHighLevel workflows for service businesses](/blog/gohighlevel-workflows-service-business). You can also see how I work on the [services page](/services).
+
+Planning a webinar and want the funnel built? [Book a call](/book).

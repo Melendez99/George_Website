@@ -12,11 +12,11 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] How to connect WhatsApp to n8n for customer support | n8n | WhatsApp
 - [x] GoHighLevel workflows every service business should set up | GoHighLevel | Workflows
 - [x] How to automate invoice processing with AI | Make.com | Invoices
-- [ ] Automate Instagram lead follow-up with AI | Automation | Instagram
-- [ ] How to build a webinar funnel with GoHighLevel and n8n | GoHighLevel | Webinars
-- [ ] How to automate social media posting with Make | Make.com | Social media
-- [ ] RAG chatbot for your business documents: how it works | AI agents | RAG
-- [ ] How to use Airtable as a lightweight CRM with automation | Airtable | CRM
+- [x] Automate Instagram lead follow-up with AI | Automation | Instagram
+- [x] How to build a webinar funnel with GoHighLevel and n8n | GoHighLevel | Webinars
+- [x] How to automate social media posting with Make | Make.com | Social media
+- [x] RAG chatbot for your business documents: how it works | AI agents | RAG
+- [x] How to use Airtable as a lightweight CRM with automation | Airtable | CRM
 - [ ] Retell AI vs Vapi: choosing a voice agent platform | Voice agents | Comparison
 - [ ] How to automate client onboarding with n8n | n8n | Onboarding
 - [ ] Error handling in Make scenarios: a practical guide | Make.com | Reliability

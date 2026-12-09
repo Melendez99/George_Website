@@ -1,0 +1,75 @@
+---
+title: "Automate Instagram lead follow-up with AI"
+description: "How to automate Instagram lead follow-up with n8n and AI: find engaged people, score them, save them and send a personal reply you approve."
+date: 2026-12-09
+tags:
+  - Automation
+  - Instagram
+cover: /images/blog/automate-instagram-lead-follow-up-ai/cover.png
+draft: false
+---
+You can automate Instagram lead follow-up by collecting people who engage with your posts, scoring them with an AI model, saving the good ones to a database and sending each a short personal message through an approved channel. The automation does the repetitive sorting and drafting, and you keep control of who is contacted and what is said. This guide is for coaches, agencies and small businesses that get enquiries through Instagram and lose track of them.
+
+## Why do Instagram leads go cold?
+
+They go cold because the conversation lives in comments and direct messages, where nothing reminds you to reply. Leads arrive in bursts, replies depend on someone being online, and there is no single list of who asked what. Automation fixes the list and the reminder, not the relationship.
+
+## What can be automated and what should stay human?
+
+Sorting, saving and drafting can be automated. Deciding who is a real prospect and sending anything sensitive should stay under your review at first. A sensible split is that the workflow collects and scores people, drafts a reply, and a person approves it until you trust the results.
+
+## How does the workflow find leads?
+
+It starts with a trigger: a schedule, a new comment, a form submission or a new follower. For comments and public engagement, a scraping or API step collects the profile name, the comment and the post it was on. Use only data and methods that Instagram's terms and your local privacy rules allow, and prefer official integrations such as Meta's business tools where they cover your case.
+
+## How does AI score and sort the leads?
+
+An AI model reads the profile and comment against criteria you write, such as being a business owner, asking a buying question or matching your service. It returns a score and a short reason in a fixed format. Low scores are dropped, high scores continue. Review the reasons for the first few weeks and tighten the criteria if the wrong people get through.
+
+## Where do the leads get saved?
+
+Save every qualified lead to Airtable, a Google Sheet or your CRM with the source post, the score, the date and the status. This gives you one list to work from and lets you see which posts attract real prospects. One of my builds, an [Instagram lead pipeline for a webinar](/work/instagram-lead-pipeline), scores people with the Claude API, stores them in Airtable and drafts personalised outreach, though your setup can be much simpler.
+
+## How do I write follow-ups that do not sound automated?
+
+Give the AI a short brief: who you are, what you offer, the one thing you want the person to do and a rule against hype. Pass in the person's comment so the message refers to something real. Keep it to a few lines, include an easy way to opt out, and read the drafts before they send. Check local rules on unsolicited messages and consent.
+
+## How it works: an Instagram follow-up automation
+
+1. A schedule or new engagement triggers the n8n workflow.
+2. The workflow collects the person's name, comment and source post.
+3. An AI model scores them against your written criteria.
+4. Qualified leads are saved to a database with a status.
+5. The AI drafts a short personal message from your brief.
+6. You approve, the message is sent, and the status updates.
+
+![Flow diagram of Instagram lead follow-up automation: collect engagement, score with AI, save the lead, draft a message, approve, then send and track](/images/blog/automate-instagram-lead-follow-up-ai/instagram-flow.webp)
+
+## What you need before you start
+
+* An Instagram business account and a way to collect engagement that follows the platform's terms.
+* An n8n or Make.com account.
+* An AI model account for scoring and drafting.
+* A database such as Airtable to store leads and statuses.
+* Written scoring criteria and a message brief.
+* A sending channel you have permission to use, and someone who approves drafts.
+
+## FAQ
+
+**Is it allowed to automate Instagram messages?**
+
+Instagram limits automated messaging and scraping, and the rules change. Read the current platform terms, use official tools where possible and follow local rules on consent and unsolicited messages before you send anything.
+
+**Do I need an AI model for this?**
+
+No. A simple version only saves leads to a sheet and reminds you to reply. AI helps when volume is high enough that sorting and drafting by hand takes real time.
+
+**How many leads do I need before this is worth it?**
+
+There is no fixed number. If you spend more than a short daily session sorting comments and writing similar replies, the automation will likely pay back its setup effort.
+
+## Where to go next
+
+If you want to understand the n8n side first, read my guide on [automating lead follow-up with n8n](/blog/automate-lead-follow-up-n8n). You can also see my [services](/services).
+
+Want an Instagram follow-up flow built around your offer? [Book a call](/book).

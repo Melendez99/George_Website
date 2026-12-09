@@ -1,0 +1,75 @@
+---
+title: "How to automate social media posting with Make"
+description: "How to automate social media posting with Make.com: a content calendar, scheduled publishing, image handling, failure alerts and approval."
+date: 2026-12-09
+tags:
+  - Make.com
+  - Social media
+cover: /images/blog/automate-social-media-posting-make/cover.png
+draft: false
+---
+You can automate social media posting with Make.com by keeping your posts in a spreadsheet or Airtable calendar and letting a scheduled scenario publish each one to your connected accounts at the right time. The calendar becomes the single place where you plan, approve and track content. This guide is for small business owners and marketers who post on several platforms and want a repeatable routine.
+
+## What does social media automation actually do?
+
+It publishes and tracks, it does not create your strategy. A Make.com scenario reads rows that are marked ready, sends each post to the right platform and writes the result back. You still decide what to say. Automation removes the daily copy, paste and resize routine.
+
+## Where should I keep my content calendar?
+
+Use a tool with columns and filters, such as Airtable or Google Sheets. Give each post a text field, a media link, a platform, a publish date, a status and a result column. Statuses such as draft, approved, published and failed keep the scenario from sending something that is not ready. I covered a fuller build in my guide to [posting from one Airtable calendar](/blog/automate-social-posting-airtable-make).
+
+## How does Make.com publish the post?
+
+The scenario runs on a schedule, searches the calendar for approved posts due now and routes each one by platform. Make.com has modules for many networks, though the options differ by platform and account type, so check what your accounts support. After a successful post, the scenario sets the status to published and saves the post link.
+
+## How should I handle images and different formats?
+
+Each platform has its own size and caption limits. Store a clear image in one place and either prepare versions per platform or add a resize step. Keep captions short enough for the strictest platform, then add optional longer versions for the others.
+
+## What happens when a post fails?
+
+Failures happen because of expired connections, rejected media or platform limits. Add an error route that marks the row as failed, saves the error message and sends you an alert. Reconnect accounts when they expire, and review failures weekly so nothing silently skips.
+
+## Can AI help write the posts?
+
+It can draft captions or variations from a short brief, which you then approve. Keep a human review step, avoid claims you cannot support and follow each platform's rules on automated or AI-assisted content.
+
+## How it works: a posting scenario in Make.com
+
+1. A schedule starts the scenario every hour or at set times.
+2. It reads posts marked approved with a publish time that has passed.
+3. A router sends each row to the right platform module.
+4. The post is published with its text and media.
+5. The row is updated to published with the post link.
+6. Errors mark the row failed and send you an alert.
+
+![Flow diagram of social media posting in Make.com: schedule, read approved posts, route by platform, publish, update the calendar and alert on errors](/images/blog/automate-social-media-posting-make/posting-flow.webp)
+
+## What you need before you start
+
+* A Make.com account.
+* Business accounts on the platforms you post to, connected through supported modules.
+* A content calendar in Airtable or Google Sheets.
+* Images stored at a stable link.
+* A status workflow with an approval step.
+* Someone who checks the failed list each week.
+
+## FAQ
+
+**Is it safe to auto-post to social media?**
+
+It is safe when you use official connections, keep an approval status and monitor errors. Do not automate replies or engagement in ways that break platform rules.
+
+**Can I schedule posts without Make.com?**
+
+Yes. Many platforms and scheduling tools have built-in schedulers. Make.com is useful when you want one custom calendar and extra steps such as AI drafting or alerts.
+
+**How often should the scenario run?**
+
+Hourly is enough for most small businesses. Run it more often only if you need exact minute timing, and check your Make.com plan limits.
+
+## Where to go next
+
+If you are choosing a platform, read my [comparison of Zapier, Make and n8n](/blog/zapier-vs-make-vs-n8n-comparison). You can also browse my [services](/services).
+
+Want a posting system built for your accounts? [Book a call](/book).
