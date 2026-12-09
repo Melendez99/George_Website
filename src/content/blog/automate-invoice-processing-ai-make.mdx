@@ -1,0 +1,75 @@
+---
+title: "How to automate invoice processing with AI"
+description: "How to automate invoice processing with Make.com and AI: capture invoices, extract fields, check them, log them and flag exceptions for a human."
+date: 2026-12-09
+tags:
+  - Make.com
+  - Invoices
+cover: /images/blog/automate-invoice-processing-ai-make/cover.png
+draft: false
+---
+You can automate invoice processing by having Make.com watch an inbox or folder for new invoices, sending each file to an AI model that reads the supplier, date, invoice number and totals, and writing the result to a spreadsheet or accounting tool. A person only reviews the invoices the automation flags as unclear. This guide is for small business owners, bookkeepers and operations managers who handle a steady flow of supplier invoices by hand.
+
+## What does automated invoice processing actually do?
+
+It replaces the copy and paste step. Instead of opening each PDF and typing numbers into a sheet, a Make.com scenario collects the invoice, an AI model or OCR step pulls out the fields, and the data lands in one place in a consistent format. It does not replace approval. Someone with authority should still decide what gets paid.
+
+## Which invoices work best for AI extraction?
+
+Clean, text-based PDFs and emailed invoices from regular suppliers work best. Photos, scans at an angle and handwritten notes can still be read, but they produce more mistakes. If most of your invoices come from a handful of suppliers, extraction is easier to test and trust than if every invoice looks different.
+
+## How do I get invoices into Make.com automatically?
+
+Point Make.com at the place invoices already arrive. That can be a dedicated email address, a shared Google Drive or Dropbox folder, or a form where staff upload a file. A dedicated inbox is the simplest option, because suppliers only need to send to one address. Filter on attachments so newsletters and replies are ignored.
+
+## How does the AI read the invoice?
+
+The scenario passes the file to a document reading step, either an OCR service or an AI model that accepts PDFs or images, and asks for specific fields in a fixed format such as JSON. Typical fields are supplier name, invoice number, issue date, due date, currency, tax and total. Tell the model to return an empty value when a field is missing, rather than guessing. That one instruction prevents a lot of silent errors.
+
+## How do I check the extracted data before it is saved?
+
+Add simple rules after the extraction step. Check that required fields exist, that the date is valid, that line items add up to the total and that the invoice number has not been logged before. Anything that fails goes to a review queue instead of the main sheet. Make.com filters and routers handle this well, and my guide on [n8n error handling workflows](/blog/n8n-error-handling-workflows) covers the same thinking for another platform.
+
+## Where should the data go?
+
+Put it where your team already works. A Google Sheet or Airtable base is a good start, since it is easy to inspect. If you use accounting software such as Xero or QuickBooks, check whether Make.com has a connector for your plan and whether the software can create draft bills, so a human can approve them. Keep a link back to the original file on every row.
+
+## How it works: an invoice automation in Make.com
+
+1. A new email with an attachment or a new file in a folder triggers the scenario.
+2. The scenario saves the original file to a storage folder.
+3. An OCR or AI step extracts the invoice fields into a fixed format.
+4. Validation rules check required fields, totals and duplicates.
+5. Valid invoices are written to your sheet, database or accounting draft.
+6. Failed invoices are sent to a review list and someone is notified.
+
+![Flow diagram of invoice automation in Make.com: receive the invoice, save the file, extract fields with AI, validate, log the data, then flag exceptions for review](/images/blog/automate-invoice-processing-ai-make/invoice-flow.webp)
+
+## What you need before you start
+
+* A Make.com account and a place where invoices arrive, such as a dedicated email address or folder.
+* Access to an AI model or OCR service that can read PDFs or images.
+* A sheet, database or accounting tool to store the results.
+* A short list of required fields and your own approval rules.
+* A sample set of real invoices to test with, including a few messy ones.
+* A person who owns the review queue.
+
+## FAQ
+
+**Can AI read invoices accurately enough to trust?**
+
+It can be accurate on clean invoices, but it can still misread numbers or dates. That is why the validation step and the review queue matter. Test on your own invoices before you rely on it, and keep a human check on anything involving payment.
+
+**Do I need accounting software for this?**
+
+No. A spreadsheet is enough to start, and many small businesses stop there. Connect accounting software later if the volume justifies it, and prefer creating drafts over posting final entries automatically.
+
+**Is it safe to send invoices to an AI service?**
+
+Invoices contain supplier and sometimes personal or banking details. Check the privacy terms of any AI or OCR service you use, follow your local data protection rules, and avoid sending more data than the extraction needs.
+
+## Where to go next
+
+If you are comparing platforms for this kind of build, read my [plain comparison of Zapier, Make and n8n](/blog/zapier-vs-make-vs-n8n-comparison). You can also see what I build on the [services page](/services).
+
+Want invoice intake set up and tested for your business? [Book a call](/book) and bring a few sample invoices.

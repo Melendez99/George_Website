@@ -11,7 +11,7 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] Zapier vs Make vs n8n: a plain comparison | Automation | Comparison
 - [x] How to connect WhatsApp to n8n for customer support | n8n | WhatsApp
 - [x] GoHighLevel workflows every service business should set up | GoHighLevel | Workflows
-- [ ] How to automate invoice processing with AI | Make.com | Invoices
+- [x] How to automate invoice processing with AI | Make.com | Invoices
 - [ ] Automate Instagram lead follow-up with AI | Automation | Instagram
 - [ ] How to build a webinar funnel with GoHighLevel and n8n | GoHighLevel | Webinars
 - [ ] How to automate social media posting with Make | Make.com | Social media
