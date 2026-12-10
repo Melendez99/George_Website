@@ -17,7 +17,7 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] How to automate social media posting with Make | Make.com | Social media
 - [x] RAG chatbot for your business documents: how it works | AI agents | RAG
 - [x] How to use Airtable as a lightweight CRM with automation | Airtable | CRM
-- [ ] Retell AI vs Vapi: choosing a voice agent platform | Voice agents | Comparison
+- [x] Retell AI vs Vapi: choosing a voice agent platform | Voice agents | Comparison
 - [ ] How to automate client onboarding with n8n | n8n | Onboarding
 - [ ] Error handling in Make scenarios: a practical guide | Make.com | Reliability
 - [ ] How to automate Google Sheets reports with AI | Automation | Reports

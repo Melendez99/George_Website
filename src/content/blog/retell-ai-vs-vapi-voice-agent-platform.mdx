@@ -1,0 +1,80 @@
+---
+title: "Retell AI vs Vapi: choosing a voice agent platform"
+description: How to choose between Retell AI and Vapi for an AI phone agent, with the criteria that matter and a simple way to test both before you commit.
+date: 2026-12-10
+tags:
+  - Voice agents
+  - Comparison
+  - Retell AI
+  - Vapi
+cover: /images/blog/retell-ai-vs-vapi-voice-agent-platform/cover.png
+draft: false
+---
+Retell AI and Vapi are both platforms for building AI phone agents, and for most small businesses either one can do the job. The better choice depends on how your team builds, how much control you want over the conversation, and how well each one connects to your calendar and CRM. The fair way to decide is to build the same simple agent on both and compare the calls.
+
+## What do Retell AI and Vapi actually do?
+
+Both platforms handle the hard parts of a phone call: a phone number, speech to text, an AI model that decides what to say, text to speech, and the handling of interruptions. You write the instructions and connect your tools. They then run the live call. They are the voice layer, not the whole system.
+
+## How does a voice agent platform fit into the full setup?
+
+![Flow diagram of a voice agent: call arrives, platform answers, AI model decides, automation tool books, your team is notified](/images/blog/retell-ai-vs-vapi-voice-agent-platform/flow.webp)
+
+1. **The call arrives** on a number you connect to the platform.
+2. **The platform answers** and converts speech to text in real time.
+3. **An AI model decides the reply** based on your instructions and the caller's words.
+4. **A tool call fires** when the agent needs data or an action, such as checking free slots.
+5. **An automation tool does the work.** An n8n workflow or a Make scenario receives the request through a webhook, talks to your calendar or CRM, and returns the result.
+6. **Your team gets a summary** with the outcome and, if you want, the transcript.
+
+Because step 5 lives in your automation tool, your business logic stays portable. If you later switch platforms, you rebuild the voice settings and keep the workflows.
+
+## What should you compare?
+
+Compare the platforms on these points rather than on a feature list.
+
+**Build style.** Check whether you prefer a visual flow for the conversation or a single prompt with tools. Open each dashboard and build the same agent. The one that feels clearer to your team will be easier to maintain.
+
+**Tool and webhook support.** Your agent will need to call your own workflows. Confirm how each platform sends a tool call, how it waits for the answer and what happens if your workflow is slow.
+
+**Voice and language options.** Listen to the voices you could use. If your callers speak a language other than English, test that language specifically.
+
+**Telephony.** Check how you get numbers, whether you can bring your own, and whether the countries you serve are supported.
+
+**Call quality under pressure.** Interrupt the agent, mumble, go off script. Response delay and how gracefully it recovers matter more than a demo.
+
+**Monitoring.** You need call logs, transcripts and a way to see where a call went wrong.
+
+**Pricing.** Both platforms charge based on usage, and pricing changes. Read each current pricing page and estimate your monthly minutes, including the voice, AI model and phone costs that may be billed separately.
+
+## What do you need before you start?
+
+- A clear job for the agent, such as answering after hours or booking appointments
+- A written script with your questions, services, hours and handoff rules
+- A calendar or CRM that has an API or an n8n or Make connector
+- An n8n or Make account to run the logic behind the agent
+- A phone number you can forward to or port
+- A plan for call recording and consent that matches your local rules
+
+## How do you run a fair test?
+
+Pick one use case and write one script. Build it on both platforms with the same voice style and the same AI model where possible. Place at least 20 test calls on each, using the same list of awkward situations: a taken slot, an angry caller, a question the agent should refuse. Score each call for accuracy, delay and tone. Check your phone and data rules before you let either one take real calls.
+
+## Which one should a small business pick?
+
+Pick the one whose dashboard your team understands, whose tool calls work cleanly with your workflows, and whose test calls sounded better to you. If the results are close, choose the one that is simpler to maintain. A good automation layer matters more than the platform underneath it.
+
+For the wider picture, read [how to build an AI receptionist for a small business](/blog/build-ai-receptionist-small-business) and [how an AI voice agent stops missed calls](/blog/ai-voice-agent-missed-calls).
+
+## Common questions
+
+**Is Retell AI or Vapi better for beginners?**
+It depends on which dashboard you find clearer. Build a small test agent on each and see which one your team can change without help.
+
+**Can I switch platforms later?**
+Yes, if your booking and CRM logic lives in n8n or Make. You would rebuild the voice settings and prompt, and the workflows stay as they are.
+
+**Do I still need n8n or Make with these platforms?**
+For anything beyond answering questions, yes. Booking, CRM updates and follow-up messages are easier to build and monitor in an automation tool.
+
+Want a voice agent tested and set up for your business? [Book a free consultation](/book).
