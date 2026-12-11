@@ -18,7 +18,7 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] RAG chatbot for your business documents: how it works | AI agents | RAG
 - [x] How to use Airtable as a lightweight CRM with automation | Airtable | CRM
 - [x] Retell AI vs Vapi: choosing a voice agent platform | Voice agents | Comparison
-- [ ] How to automate client onboarding with n8n | n8n | Onboarding
+- [x] How to automate client onboarding with n8n | n8n | Onboarding
 - [ ] Error handling in Make scenarios: a practical guide | Make.com | Reliability
 - [ ] How to automate Google Sheets reports with AI | Automation | Reports
 - [ ] AI lead scoring: how to rank leads automatically | AI agents | Lead scoring

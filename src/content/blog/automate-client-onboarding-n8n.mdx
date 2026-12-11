@@ -1,0 +1,72 @@
+---
+title: "How to automate client onboarding with n8n"
+description: A practical guide to automating client onboarding with n8n workflow automation, from the signed deal to welcome email, folders, tasks and a kickoff booking.
+date: 2026-12-11
+tags:
+  - n8n
+  - Onboarding
+  - Automation
+cover: /images/blog/automate-client-onboarding-n8n/cover.png
+draft: false
+---
+You can automate client onboarding with n8n by building one workflow that starts when a deal is won or a payment lands, then creates the client record, sends a welcome email, sets up folders and tasks, and books a kickoff call. This guide is for small service businesses, agencies and freelancers who repeat the same setup steps for every new client.
+
+## What does client onboarding automation actually do?
+
+Client onboarding automation runs the repeatable setup work the moment a client says yes. Instead of copying details between your CRM, inbox, task list and file storage, a workflow does it in the same order every time and logs what it did.
+
+It does not replace the personal part. A person should still run the kickoff call and handle anything unusual. The workflow covers the admin around it.
+
+## How does an n8n client onboarding workflow work?
+
+n8n workflow automation connects your tools as a chain of nodes, where each node does one job and passes its data to the next.
+
+![Flow chart of an n8n client onboarding workflow: deal won, client record created, welcome email sent, folder and tasks created, kickoff call booked](/images/blog/automate-client-onboarding-n8n/flow.webp)
+
+1. A trigger node fires when a deal is marked won in your CRM, a payment is confirmed, or a signed form arrives.
+2. A step checks the data: name, email, service bought and start date. Missing fields send you an alert instead of continuing.
+3. The client is saved to your client list with a status such as "onboarding".
+4. A welcome email goes out with what happens next, what you need from them and a booking link.
+5. Folders and tasks are created in your storage and project tools, using a template for that service.
+6. A reminder waits a few days, then checks whether the client sent their materials or booked the call.
+7. When the checklist is complete, the status changes to "active" and you get a short summary.
+
+## What should the welcome email include?
+
+A good welcome email confirms what the client bought, lists the next two or three steps, and gives one clear action such as a booking link or intake form. Keep it short and plain. If an email is sent automatically, do not pretend it was written by hand. A friendly line saying it is an automatic confirmation is enough.
+
+## How do you collect client information without chasing people?
+
+Send one intake form instead of many emails, and let the workflow do the chasing. When the form is submitted, a webhook or form trigger updates the client record. A wait node checks after a set number of days, and if the form is still empty, it sends a single polite reminder and flags you after the second one. This keeps your inbox clear and gives you a record of who is stuck.
+
+## What do you need to get started?
+
+- An n8n account, either n8n Cloud or self-hosted (see [n8n self-hosted vs n8n cloud](/blog/n8n-self-hosted-vs-cloud))
+- A trigger source, such as a CRM, payment tool or signed-form tool
+- A place to store clients, such as Airtable, Google Sheets or your CRM
+- An email account you are allowed to send from
+- File storage and a task tool if you want folders and tasks created for you
+- A written onboarding checklist, because you can only automate steps you have defined
+- Failure alerts, as covered in [n8n error handling workflows](/blog/n8n-error-handling-workflows)
+
+## Can you see an example of this in practice?
+
+Yes, in a related form. One of my builds, a [purchase-to-welcome-email automation for a healthcare membership](/work/sfc-purchase-to-brevo), matches a new order to the buyer's lead record, checks email consent and then creates the contact and sends the welcome email. It shows the same pattern: a trigger, a check, a record update and a message. Your version would add whatever setup steps your service needs.
+
+Because client details and emails are personal data, check the rules where you operate on consent, marketing messages and data privacy before you automate sending.
+
+## FAQ
+
+**How long does it take to automate client onboarding with n8n?**
+
+A basic version, covering the record, the welcome email and a booking link, can be built in a short time. More steps, such as folders, tasks and reminders, add testing time. The main work is usually deciding your checklist, not wiring the nodes.
+
+**Which parts of onboarding should I not automate?**
+
+Keep people in charge of the kickoff conversation, pricing questions and anything sensitive or unusual. Automate the repeatable admin around them.
+
+**Do I need to code to build this in n8n?**
+
+Not for a basic version. You connect nodes on a visual canvas. Code is optional and mainly useful for unusual data or custom logic.
+
+If you want a client onboarding workflow built for your business, [book a call](/book).
