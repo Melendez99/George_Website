@@ -1,0 +1,85 @@
+---
+title: "Error handling in Make scenarios: a practical guide"
+description: How to handle errors in Make.com scenarios with error handlers, retries, filters and alerts, so one failed module never silently loses a lead or an order.
+date: 2026-12-12
+tags:
+  - Make.com
+  - Reliability
+  - Error handling
+cover: /images/blog/error-handling-make-scenarios/cover.png
+draft: false
+---
+You handle errors in Make scenarios by adding an error handler route to the modules most likely to fail, choosing a directive such as Ignore, Resume, Rollback or Break for each one, and sending an alert whenever a run stops. This guide is for small business owners and freelancers who run Make.com scenarios for leads, orders or invoices and cannot afford to lose records quietly.
+
+## What happens when a Make module fails?
+
+By default, a failed module stops the scenario run, and Make reports the error in the scenario history. Anything the scenario had not yet processed in that run does not continue. If nobody checks the history, a failed run can sit unnoticed for days.
+
+Common causes are an expired connection, an app that is briefly down, a rate limit, or a field that arrives empty. Most of these are predictable, which is why they can be handled in advance.
+
+## How do I add an error handler in Make?
+
+Right-click the module that might fail and choose "Add error handler". Make adds a separate route that only runs when that module errors. You then place the modules you want on that route, ending with one of the error directives.
+
+Put handlers on the modules that talk to outside apps, such as CRM, email, spreadsheet and payment modules. Modules that only reshape data rarely need one.
+
+## Which error directive should I use?
+
+Pick the directive by asking what should happen to the run and to the data. Make offers these directives:
+
+- **Ignore:** skip the failed bundle and keep going. Use it only for items you truly do not need.
+- **Resume:** continue with a fallback value you supply, for example a default when a lookup finds nothing.
+- **Commit:** stop the run but keep the changes already made.
+- **Rollback:** stop the run and undo changes where the apps involved support it. Not every app does, so test it.
+- **Break:** store the failed bundle as an incomplete execution so it can be retried later. This is the useful one for temporary outages.
+
+Break only works when incomplete executions are enabled in the scenario settings. Turn that on for any scenario that handles records you cannot recreate.
+
+## How do I get alerted when a scenario fails?
+
+Send a message from inside the error route, before the directive. A Slack, email or Telegram module works well. Include the scenario name, the module that failed, the error message and a link to the run, so whoever reads it knows what to do.
+
+Make can also email you about scenario errors through its notification settings. Check those settings and confirm the address is one you actually read.
+
+## How do I stop bad data causing errors in the first place?
+
+Add a filter between modules to block records that would fail. For example, only continue if the email field is not empty. Filters are cheaper than error routes because the bad record never reaches the fragile step.
+
+Also search before you create. Retries can create duplicates, so look up the contact by email before adding a new one.
+
+![Flow diagram of Make error handling: a module fails, the error route runs, an alert is sent, the bundle is stored for retry, and you fix and rerun it](/images/blog/error-handling-make-scenarios/error-flow.webp)
+
+## How it works
+
+1. A module in your scenario fails, for example a CRM call times out.
+2. The error handler route attached to that module takes over.
+3. An alert module posts the details to Slack or email.
+4. The Break directive stores the bundle as an incomplete execution.
+5. You fix the cause, then run the stored execution again.
+6. You review failed runs on a regular schedule.
+
+## What you need
+
+- A Make.com scenario that touches real business data
+- Incomplete executions enabled in the scenario settings
+- A Slack, email or Telegram channel for alerts
+- A place to log failures, such as a Google Sheet or Airtable base
+- Five minutes to break the scenario on purpose and confirm the alert arrives
+
+## FAQ
+
+**Does Make retry failed modules automatically?**
+
+Not by default. Retrying happens when you use the Break directive, which stores the failed bundle so it can be run again. Make can retry stored executions automatically if you enable that option, or you can run them yourself after fixing the cause.
+
+**What is the difference between Ignore and Resume in Make?**
+
+Ignore drops the failed bundle and moves on to the next one. Resume lets the scenario continue with a value you provide in place of the failed module's output. Use Resume when later modules still need something to work with.
+
+**Should I build error handling before or after the main scenario?**
+
+Build the main path first so you know how it works, then add error handling before the scenario goes live. Handling errors after a failure has already cost you a record is the more expensive way to learn.
+
+If you use n8n as well, the same ideas apply, and I cover them in [error handling in n8n](/blog/n8n-error-handling-workflows). For a wider view of the platforms, see the [Zapier vs Make vs n8n comparison](/blog/zapier-vs-make-vs-n8n-comparison).
+
+Want a second pair of eyes on your scenarios? [Book a free call](/book).
