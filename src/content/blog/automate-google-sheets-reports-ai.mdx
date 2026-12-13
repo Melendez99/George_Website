@@ -1,0 +1,76 @@
+---
+title: "How to automate Google Sheets reports with AI"
+description: Automate Google Sheets reports with n8n or Make.com and an AI model that writes a plain-language summary and sends it to your inbox on a schedule.
+date: 2026-12-13
+tags:
+  - Automation
+  - Reports
+  - Google Sheets
+cover: /images/blog/automate-google-sheets-reports-ai/cover.png
+draft: false
+---
+You automate a Google Sheets report by using a scheduled workflow in n8n workflow automation or Make.com to read the sheet, pass the numbers to an AI model that writes a short summary, and send the result by email or chat. This guide is for small business owners and freelancers who rebuild the same weekly report by hand and want it to arrive on its own.
+
+## What does an automated Google Sheets report look like?
+
+It is a message, usually an email, that lands on a schedule with a short written summary of what changed in your sheet. The AI model turns rows of numbers into a few plain sentences, such as which figures moved and which rows need attention.
+
+The sheet stays the source of truth. The workflow only reads it, so your existing data entry does not change.
+
+## How do I get Google Sheets data into an automation?
+
+Use the Google Sheets node in n8n or the Google Sheets module in Make.com to read a range of rows. You connect your Google account once, pick the spreadsheet and tab, and the tool returns each row as structured data.
+
+Keep the source tab tidy. A header row, one record per row and no merged cells make the data far easier for the workflow and the AI model to read correctly.
+
+## How does AI write the report summary?
+
+You send the rows to an AI model, such as Claude or an OpenAI model, with a prompt that says what the report is for and what to highlight. The model returns a short written summary you can drop into an email.
+
+Do the arithmetic in the workflow or in sheet formulas, not in the model. Totals, averages and percentage changes should be calculated by a formula or a code step, then handed to the model as finished numbers to describe. Language models can slip on maths, so let them write the words and let formulas supply the figures.
+
+## How do I schedule the report?
+
+Add a schedule trigger. In n8n this is the Schedule Trigger node, and in Make.com it is the scheduling setting on the scenario. Choose a day and time, such as Monday morning, and set the time zone so it fires when you expect.
+
+## How do I send the report and keep a record?
+
+Finish with an email, Slack or Telegram step that carries the summary and a link to the sheet. Then append a row to a "Report log" tab with the date and status, so you can see that each run happened.
+
+Add an error alert as well. If the sheet is renamed or the connection expires, you want a message telling you, not a silent gap. My guide to [error handling in Make scenarios](/blog/error-handling-make-scenarios) covers this.
+
+![Flow diagram of an automated Google Sheets report: a schedule triggers, rows are read, formulas calculate totals, an AI model writes the summary, and the report is emailed and logged](/images/blog/automate-google-sheets-reports-ai/report-flow.webp)
+
+## How it works
+
+1. A schedule trigger starts the workflow at your chosen time.
+2. The Google Sheets step reads the rows for the reporting period.
+3. A formula or code step calculates the totals and changes.
+4. The AI model writes a short summary from those figures.
+5. The workflow emails the summary with a link to the sheet.
+6. A log row is added so you can confirm the run.
+
+## What you need
+
+- A Google Sheet with a header row and one record per row
+- An n8n or Make.com account
+- A Google account connection for that tool
+- An API key for an AI model such as Claude or OpenAI
+- An email, Slack or Telegram destination for the report
+- Permission to share the data you are summarising, and a check of your local data privacy rules before sending customer details to an AI provider
+
+## FAQ
+
+**Can AI build a report straight from a Google Sheet?**
+
+Yes, if the workflow reads the sheet and passes the data to an AI model with clear instructions. The model writes the summary, while formulas should supply the numbers it describes.
+
+**Is it safe to send spreadsheet data to an AI model?**
+
+It depends on the data and the provider's terms. Remove names, emails and other personal details you do not need, read the provider's data policy, and check your local data privacy rules before sending customer information.
+
+**Should I use n8n or Make.com for sheet reports?**
+
+Either works well for this. Make.com is often quicker to set up visually, while n8n gives more control and can be self-hosted. My [Zapier vs Make vs n8n comparison](/blog/zapier-vs-make-vs-n8n-comparison) helps you choose.
+
+Want your weekly report to build itself? [Book a free call](/book).

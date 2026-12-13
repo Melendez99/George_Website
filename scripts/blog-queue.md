@@ -20,7 +20,7 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] Retell AI vs Vapi: choosing a voice agent platform | Voice agents | Comparison
 - [x] How to automate client onboarding with n8n | n8n | Onboarding
 - [x] Error handling in Make scenarios: a practical guide | Make.com | Reliability
-- [ ] How to automate Google Sheets reports with AI | Automation | Reports
+- [x] How to automate Google Sheets reports with AI | Automation | Reports
 - [ ] AI lead scoring: how to rank leads automatically | AI agents | Lead scoring
 - [ ] How to send review requests automatically after a job | Automation | Reviews
 - [ ] Automating real estate lead follow-up with AI | Real estate | Leads
