@@ -1,0 +1,80 @@
+---
+title: "AI lead scoring: how to rank leads automatically"
+description: How AI lead scoring works for small businesses, how to build it in n8n or Make, and what data you need to rank new leads automatically.
+date: 2026-12-14
+tags:
+  - AI agents
+  - Lead scoring
+  - Automation
+cover: /images/blog/ai-lead-scoring-rank-leads-automatically/cover.png
+draft: false
+---
+AI lead scoring ranks each new lead by how likely it is to become a customer, so you can call the best ones first. A workflow collects the lead's details, asks an AI model or a set of rules to give a score and a short reason, and saves the result to your CRM or spreadsheet. This guide is for small business owners and sales admins who get more enquiries than they can answer at once.
+
+## What is AI lead scoring?
+
+AI lead scoring is a way of giving every lead a number or label, such as hot, warm or cold, based on the information you have about them. A scoring workflow reads things like the message they sent, the service they asked about, their location and their budget range, then applies your criteria.
+
+You decide what a good lead looks like. The AI applies that definition consistently, which a busy person often cannot do at 5pm on a Friday.
+
+## How does automatic lead scoring work?
+
+An automation tool such as n8n workflow automation or Make.com runs the same steps for every lead, and an AI model handles the judgement step.
+
+![Flow chart of lead scoring: new lead arrives, details enriched, AI assigns a score and reason, hot leads alerted to a person](/images/blog/ai-lead-scoring-rank-leads-automatically/flow.webp)
+
+1. A trigger fires when a lead arrives from a form, ad lead form, inbox or chat.
+2. The workflow cleans the data and checks for duplicates.
+3. Extra details are added if you have them, such as the lead's website or company name.
+4. An AI model such as Claude or an OpenAI model gets the lead details plus your written scoring rules, and returns a score and a one-line reason.
+5. The score and reason are saved next to the lead in your CRM or table.
+6. A router sends hot leads to a person straight away and puts the rest into a slower follow-up sequence.
+
+## Should you use rules or AI to score leads?
+
+Start with simple rules, then add AI where rules cannot read the situation. Rules are cheap, predictable and easy to explain. For example, give points for a phone number, a budget in your range or a request for a quote.
+
+AI is useful for free text. A rule cannot easily tell the difference between "just browsing" and "need this fixed before Monday", but a language model can read the message and judge urgency. Many teams combine both: rules for the basics, AI for the message.
+
+## How do you write good scoring criteria?
+
+Write your criteria in plain words, with examples, before you build anything. Look at your last customers and your last lost leads, and note what the good ones had in common. Then tell the AI exactly what counts.
+
+- Name the scale, for example 1 to 5, or hot, warm, cold.
+- Describe what a 5 looks like and what a 1 looks like.
+- List dealbreakers, such as outside your service area.
+- Ask for a short reason with every score so a person can check it.
+- Tell the model to say "unclear" when the lead gives too little information, instead of guessing.
+
+## What do you need to get started?
+
+- An automation tool such as n8n or Make.com (see [Zapier vs Make vs n8n](/blog/zapier-vs-make-vs-n8n-comparison) if you are choosing)
+- A source of leads, such as a form, ad lead form or inbox
+- A place to store scores, such as Airtable, Google Sheets or your CRM
+- Access to an AI model through its API
+- A written definition of a good lead, with examples
+- Alerts for failures, as covered in [n8n error handling workflows](/blog/n8n-error-handling-workflows)
+
+## Can you trust an AI lead score?
+
+Treat the score as a sorting aid, not a verdict. Models can misread a message or favour wording that sounds polite. Keep a person in charge of final decisions, review a sample of scored leads each week, and adjust your criteria when you spot mistakes. Do not use the score to turn away people automatically without a human check.
+
+If you score people using personal data, check the data privacy rules where you and your leads are located, and tell people how their information is used.
+
+One of my builds, an [Instagram lead pipeline](/work/instagram-lead-pipeline), scores profiles with Claude before any outreach is written, and saves the results to Airtable so they can be reviewed.
+
+## FAQ
+
+**How many leads do I need before AI lead scoring is worth it?**
+
+There is no fixed number. If you can personally read and judge every lead the day it arrives, scoring adds little. It starts to help when leads pile up faster than you can sort them.
+
+**Do I need past customer data to score leads with AI?**
+
+Not for a first version. You can write scoring rules and examples from what you already know about your best customers. Past data helps you improve the criteria later.
+
+**Is AI lead scoring the same as predictive scoring in a CRM?**
+
+No. Predictive scoring in a CRM learns patterns from your historical data. The approach in this guide uses an AI model plus your written criteria, which is easier to explain and adjust, but it does not learn on its own.
+
+If you want a lead scoring workflow built for your business, [book a call](/book).
