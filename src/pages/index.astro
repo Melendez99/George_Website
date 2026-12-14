@@ -6,6 +6,12 @@ import SectionHead from '../components/SectionHead.astro';
 import WorkCard from '../components/WorkCard.astro';
 import IntroVideo from '../components/IntroVideo.astro';
 import Viewport3D from '../components/Viewport3D.astro';
+import RunReplay from '../components/RunReplay.astro';
+import Try from '../components/Try.astro';
+import Tools from '../components/Tools.astro';
+import Faq from '../components/Faq.astro';
+import { faqs } from '../data/faqs';
+import SectionIndex from '../components/SectionIndex.astro';
 import VideoShowcase from '../components/VideoShowcase.astro';
 import Icon from '../components/Icon.astro';
 import { Image } from 'astro:assets';
@@ -27,15 +33,17 @@ const introVideoLd = {
   uploadDate: '2026-10-21',
   duration: 'PT1M5S',
 };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base jsonLd={[introVideoLd]}>
+<Base jsonLd={[introVideoLd, faqLd]}>
   <Hero />
+  <SectionIndex />
 
   <section class="container-x py-12 max-w-4xl" id="intro">
     <IntroVideo />
   </section>
 
-  <section class="container-x py-16">
+  <section class="container-x py-16" id="services">
     <SectionHead eyebrow="What I do" title="Automation that does a real job" sub="Pick a service to see what is included, the tools I use, and common questions." />
     <div class="grid gap-4 md:grid-cols-3">
       {services.map((s, i) => (
@@ -62,6 +70,8 @@ const introVideoLd = {
     </section>
   )}
 
+  <RunReplay />
+  <Try />
   <Viewport3D />
 
   <section class="container-x py-16" id="videos">
@@ -69,6 +79,8 @@ const introVideoLd = {
     <VideoShowcase limit={3} />
     <div class="reveal mt-8"><a href="/work#videos" class="btn btn-ghost">All {7} video walkthroughs <span class="arrow">→</span></a></div>
   </section>
+
+  <Tools />
 
   <section class="band my-8" aria-label="Tools I work with">
     <div class="row" aria-hidden="false">
@@ -104,6 +116,8 @@ const introVideoLd = {
       </div>
     </section>
   )}
+
+  <Faq />
 
   <section class="container-x py-8">
     <a href="/scorecard" class="reveal card block group md:flex items-center justify-between gap-6 !p-8">

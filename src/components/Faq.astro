@@ -1,0 +1,15 @@
+---
+import SectionHead from './SectionHead.astro';
+import { faqs } from '../data/faqs';
+---
+<section class="container-x py-16 max-w-4xl" id="faq">
+  <SectionHead eyebrow="FAQ" title="Straight answers" />
+  <div class="divide-y divide-line border-y border-line">
+    {faqs.map((f) => (
+      <details class="group py-5">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-display text-xl font-bold">{f.q}<span class="text-muted group-open:rotate-45 transition-transform text-2xl leading-none">+</span></summary>
+        <p class="text-muted mt-3 max-w-2xl">{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

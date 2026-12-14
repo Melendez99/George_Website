@@ -1,0 +1,14 @@
+---
+const items = [['#intro', 'Reel'], ['#services', 'Services'], ['#replay', 'Run replay'], ['#try', 'Try it'], ['#tools', 'Tools'], ['#videos', 'Videos'], ['#faq', 'FAQ']];
+---
+<nav class="sticky top-[60px] z-30 -mt-2 border-y border-line bg-bg/85 backdrop-blur" aria-label="On this page" id="secindex">
+  <div class="container-x flex gap-1 overflow-x-auto py-2 text-sm [scrollbar-width:none]">
+    {items.map(([h, l]) => <a href={h} class="shrink-0 rounded-full px-3.5 py-1.5 text-muted hover:text-ink data-[on=true]:bg-ink data-[on=true]:text-bg transition-colors">{l}</a>)}
+  </div>
+</nav>
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#secindex a')];
+  const map = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { links.forEach((a) => (a.dataset.on = 'false')); const a = map.get(e.target.id); if (a) { a.dataset.on = 'true'; a.scrollIntoView({ block: 'nearest', inline: 'center' }); } } }), { rootMargin: '-45% 0px -50% 0px' });
+  map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+</script>

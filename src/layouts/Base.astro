@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { SITE } from '../config';
 import Nav from '../components/Nav.astro';
 import ChatWidget from '../components/ChatWidget.astro';
+import Search from '../components/Search.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
@@ -98,6 +99,7 @@ const graph = Astro.url.pathname === '/' ? [person, business, ...jsonLd] : jsonL
     </main>
     <Footer />
     <ChatWidget />
+    <Search />
     <div id="cursor" aria-hidden="true"></div>
     <Analytics />
     <SpeedInsights />

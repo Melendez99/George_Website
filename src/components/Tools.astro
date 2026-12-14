@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHead from './SectionHead.astro';
+const work = await getCollection('work');
+const norm = (s: string) => s.replace(/^Make\.com$/, 'Make');
+const counts = new Map<string, number>();
+for (const w of work) for (const t of new Set((w.data.stack ?? []).map(norm))) counts.set(t, (counts.get(t) ?? 0) + 1);
+const published = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const have = new Set(published.map(([t]) => t.toLowerCase()));
+const others = ['Zapier', 'Retell AI', 'Vapi', 'ElevenLabs', 'HubSpot', 'WordPress REST API'].filter((t) => !have.has(t.toLowerCase()));
+---
+<section class="container-x py-16" id="tools">
+  <SectionHead eyebrow="Honest numbers" title="Tools, and what is proven" sub={`${published.length} tools appear in my ${work.length} published case studies. The second list is what I also work with but have no published build for yet.`} />
+  <div class="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+    <div class="card !p-6">
+      <p class="eyebrow">Used in published builds</p>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {published.map(([t, n]) => <li class="rounded-full border border-line px-3.5 py-1.5 text-sm">{t} <span class="text-muted font-mono text-xs ml-1">{n} {n === 1 ? 'build' : 'builds'}</span></li>)}
+      </ul>
+      <a href="/work" class="text-sm text-muted hover:text-ink underline underline-offset-4 inline-block mt-5">See the case studies</a>
+    </div>
+    <div class="card !p-6">
+      <p class="eyebrow">Also work with, no published build yet</p>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {others.map((t) => <li class="rounded-full border border-dashed border-line px-3.5 py-1.5 text-sm text-muted">{t}</li>)}
+      </ul>
+      <p class="text-xs text-muted mt-5">Ask if you need one of these and I will tell you plainly how much I have done with it.</p>
+    </div>
+  </div>
+</section>

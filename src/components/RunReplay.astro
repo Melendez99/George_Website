@@ -1,0 +1,67 @@
+---
+import { replays } from '../data/replays';
+import SectionHead from './SectionHead.astro';
+---
+<section class="container-x py-16" id="replay">
+  <SectionHead eyebrow="Interactive" title="Click through a real run" sub="These are node chains from workflows I built and publish. Press play, or click any step to see the data it passes on. The data shown is sample data; client data is never shown." />
+  <div class="card !p-0 overflow-hidden" data-replay>
+    <div class="flex flex-wrap gap-2 p-4 border-b border-line" role="tablist" aria-label="Choose a workflow">
+      {replays.map((r, i) => <button type="button" role="tab" data-tab={i} aria-selected={i === 0} class="btn btn-ghost !py-2 !px-4 text-sm data-[on=true]:!bg-ink data-[on=true]:!text-bg" data-on={i === 0}>{r.title}</button>)}
+    </div>
+    {replays.map((r, i) => (
+      <div data-panel={i} hidden={i !== 0} class="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div class="p-4 md:p-6 md:border-r border-line">
+          <p class="text-muted text-sm mb-4">{r.blurb}</p>
+          <ol class="space-y-1.5">
+            {r.nodes.map((n, j) => (
+              <li><button type="button" data-node={j} class="w-full text-left flex items-center gap-3 rounded-xl border border-line px-3 py-2.5 hover:border-ink transition data-[on=true]:border-brand data-[on=true]:bg-surface2" data-on={j === 0}>
+                <span class="font-mono text-xs text-muted w-5">{j + 1}</span>
+                <span class="flex-1 min-w-0"><span class="block text-sm font-medium truncate">{n.name}</span><span class="block text-xs text-muted">{n.kind}</span></span>
+                <span class="done hidden text-brand text-sm" aria-hidden="true">✓</span>
+              </button></li>
+            ))}
+          </ol>
+          <div class="mt-5 flex flex-wrap gap-3 items-center">
+            <button type="button" data-play class="btn btn-primary !py-2.5">▶ Play the run</button>
+            {r.file && <a href="/free-workflows" class="text-sm text-muted hover:text-ink underline underline-offset-4">Get the workflow file</a>}
+          </div>
+        </div>
+        <div class="p-4 md:p-6 bg-surface min-w-0">
+          <p class="eyebrow">Output of this step <span class="text-muted normal-case">(sample data)</span></p>
+          <p class="mt-3 text-sm" data-title>{r.nodes[0].name}</p>
+          <pre class="mt-3 rounded-xl border border-line bg-bg p-4 text-xs md:text-sm font-mono overflow-x-auto whitespace-pre-wrap break-words min-h-[9rem]" data-out aria-live="polite">{JSON.stringify(r.nodes[0].out, null, 2)}</pre>
+        </div>
+        <script type="application/json" data-json set:html={JSON.stringify(r.nodes)} />
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  const root = document.querySelector('[data-replay]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLElement>('[data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    let timer: number | undefined;
+    const stop = () => { if (timer) clearInterval(timer); timer = undefined; };
+    panels.forEach((p) => {
+      const nodes = JSON.parse(p.querySelector('[data-json]')!.textContent || '[]');
+      const btns = [...p.querySelectorAll<HTMLElement>('[data-node]')];
+      const out = p.querySelector('[data-out]')!, title = p.querySelector('[data-title]')!;
+      const show = (i: number) => {
+        btns.forEach((b, k) => { b.dataset.on = String(k === i); b.querySelector('.done')?.classList.toggle('hidden', k > i); });
+        title.textContent = nodes[i].name; out.textContent = JSON.stringify(nodes[i].out, null, 2);
+      };
+      btns.forEach((b, i) => b.addEventListener('click', () => { stop(); show(i); }));
+      const play = p.querySelector<HTMLElement>('[data-play]')!;
+      play.addEventListener('click', () => {
+        if (timer) { stop(); play.textContent = '▶ Play the run'; return; }
+        let i = 0; show(0); play.textContent = '■ Stop';
+        timer = window.setInterval(() => { i++; if (i >= nodes.length) { stop(); play.textContent = '▶ Play again'; return; } show(i); }, 1100);
+      });
+    });
+    tabs.forEach((t, i) => t.addEventListener('click', () => {
+      stop(); panels.forEach((p, k) => { p.hidden = k !== i; p.querySelector<HTMLElement>('[data-play]')!.textContent = '▶ Play the run'; });
+      tabs.forEach((x, k) => { x.dataset.on = String(k === i); x.setAttribute('aria-selected', String(k === i)); });
+    }));
+  }
+</script>

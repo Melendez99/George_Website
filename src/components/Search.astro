@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+const work = (await getCollection('work')).map((w) => ({ t: w.data.title, d: w.data.summary, u: `/work/${w.id}`, k: 'Case study' }));
+const blog = (await getCollection('blog', (p) => !p.data.draft)).map((p) => ({ t: p.data.title, d: p.data.description, u: `/blog/${p.id}`, k: 'Blog' }));
+const pages = [
+  ['Work', 'Case studies with videos', '/work'], ['Services', 'What I build', '/services'], ['Packages', 'Ways to work together', '/packages'],
+  ['Free workflows', 'Download n8n workflows', '/free-workflows'], ['Reviews', 'Client feedback from Upwork', '/reviews'], ['Scorecard', 'How automatable is your business', '/scorecard'],
+  ['Book a free call', 'Free consultation and audit', '/book'], ['About', 'About George', '/about'], ['Contact', 'Ways to reach me', '/contact'], ['Industries', 'Real estate, home services, coaches, creators', '/industries'],
+].map(([t, d, u]) => ({ t, d, u, k: 'Page' }));
+const index = [...pages, ...work, ...blog];
+---
+<div id="sp" hidden class="fixed inset-0 z-[70] grid place-items-start justify-center bg-black/60 backdrop-blur-sm px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Search the site">
+  <div class="w-full max-w-xl rounded-2xl border border-line bg-bg shadow-2xl overflow-hidden">
+    <input id="sp-q" type="search" autocomplete="off" placeholder="Search case studies, posts and pages" class="w-full bg-transparent px-5 py-4 text-base outline-none border-b border-line" aria-label="Search" />
+    <ul id="sp-r" class="max-h-[50vh] overflow-y-auto p-2"></ul>
+    <p class="px-5 py-2 text-xs text-muted border-t border-line">↑ ↓ to move · Enter to open · Esc to close</p>
+  </div>
+  <script type="application/json" id="sp-data" set:html={JSON.stringify(index)} />
+</div>
+<script>
+  const sp = document.getElementById('sp')!, q = document.getElementById('sp-q') as HTMLInputElement, r = document.getElementById('sp-r')!;
+  const data: Array<{ t: string; d: string; u: string; k: string }> = JSON.parse(document.getElementById('sp-data')!.textContent || '[]');
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  let sel = 0, shown: typeof data = [];
+  const render = () => {
+    const w = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    shown = (w.length ? data.map((x) => ({ x, s: w.reduce((a, t) => a + (x.t.toLowerCase().includes(t) ? 3 : 0) + (x.d.toLowerCase().includes(t) ? 1 : 0), 0) })).filter((o) => o.s > 0).sort((a, b) => b.s - a.s).map((o) => o.x) : data.filter((x) => x.k !== 'Blog')).slice(0, 8);
+    sel = 0;
+    r.innerHTML = shown.length ? shown.map((x, i) => `<li><a href="${x.u}" data-i="${i}" class="block rounded-xl px-3 py-2.5 ${i === sel ? 'bg-surface2' : ''}"><span class="text-xs text-muted font-mono">${x.k}</span><span class="block text-sm font-medium">${esc(x.t)}</span></a></li>`).join('') : '<li class="px-3 py-6 text-sm text-muted">No match. Try a tool name like n8n or Twilio.</li>';
+  };
+  const mark = () => r.querySelectorAll('a').forEach((a, i) => a.classList.toggle('bg-surface2', i === sel));
+  const open = () => { sp.hidden = false; q.value = ''; render(); q.focus(); document.body.style.overflow = 'hidden'; };
+  const close = () => { sp.hidden = true; document.body.style.overflow = ''; };
+  addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); sp.hidden ? open() : close(); return; }
+    if (sp.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, shown.length - 1); mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); mark(); }
+    else if (e.key === 'Enter' && shown[sel]) location.href = shown[sel].u;
+  });
+  q.addEventListener('input', render);
+  sp.addEventListener('click', (e) => { if (e.target === sp) close(); });
+  document.querySelectorAll('[data-search-open]').forEach((b) => b.addEventListener('click', open));
+</script>
