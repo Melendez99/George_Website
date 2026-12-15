@@ -22,7 +22,7 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] Error handling in Make scenarios: a practical guide | Make.com | Reliability
 - [x] How to automate Google Sheets reports with AI | Automation | Reports
 - [x] AI lead scoring: how to rank leads automatically | AI agents | Lead scoring
-- [ ] How to send review requests automatically after a job | Automation | Reviews
+- [x] How to send review requests automatically after a job | Automation | Reviews
 - [ ] Automating real estate lead follow-up with AI | Real estate | Leads
 - [ ] How to automate email sorting and replies with AI | Automation | Email
 - [ ] Stripe payment automation with n8n: confirmations and receipts | n8n | Stripe
