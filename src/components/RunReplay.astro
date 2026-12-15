@@ -1,11 +1,13 @@
 ---
-import { replays } from '../data/replays';
+import { replays as all } from '../data/replays';
+const { only } = Astro.props;
+const replays = only ? all.filter((r) => r.id === only) : all;
 import SectionHead from './SectionHead.astro';
 ---
 <section class="container-x py-16" id="replay">
-  <SectionHead eyebrow="Interactive" title="Click through a real run" sub="These are node chains from workflows I built and publish. Press play, or click any step to see the data it passes on. The data shown is sample data; client data is never shown." />
+  {!only && <SectionHead eyebrow="Interactive" title="Click through a real run" sub="These are node chains from workflows I built and publish. Press play, or click any step to see the data it passes on. The data shown is sample data; client data is never shown." />}
   <div class="card !p-0 overflow-hidden" data-replay>
-    <div class="flex flex-wrap gap-2 p-4 border-b border-line" role="tablist" aria-label="Choose a workflow">
+    <div class:list={["flex flex-wrap gap-2 p-4 border-b border-line", only && "hidden"]} role="tablist" aria-label="Choose a workflow">
       {replays.map((r, i) => <button type="button" role="tab" data-tab={i} aria-selected={i === 0} class="btn btn-ghost !py-2 !px-4 text-sm data-[on=true]:!bg-ink data-[on=true]:!text-bg" data-on={i === 0}>{r.title}</button>)}
     </div>
     {replays.map((r, i) => (
@@ -23,6 +25,7 @@ import SectionHead from './SectionHead.astro';
           </ol>
           <div class="mt-5 flex flex-wrap gap-3 items-center">
             <button type="button" data-play class="btn btn-primary !py-2.5">▶ Play the run</button>
+            <a href={`/replay/${r.id}`} class="text-sm text-muted hover:text-ink underline underline-offset-4">Link to this run</a>
             {r.file && <a href="/free-workflows" class="text-sm text-muted hover:text-ink underline underline-offset-4">Get the workflow file</a>}
           </div>
         </div>

@@ -9,6 +9,7 @@ import Viewport3D from '../components/Viewport3D.astro';
 import RunReplay from '../components/RunReplay.astro';
 import Try from '../components/Try.astro';
 import Tools from '../components/Tools.astro';
+import ProofStrip from '../components/ProofStrip.astro';
 import Faq from '../components/Faq.astro';
 import { faqs } from '../data/faqs';
 import SectionIndex from '../components/SectionIndex.astro';
@@ -38,6 +39,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 <Base jsonLd={[introVideoLd, faqLd]}>
   <Hero />
   <SectionIndex />
+  <ProofStrip />
 
   <section class="container-x py-12 max-w-4xl" id="intro">
     <IntroVideo />

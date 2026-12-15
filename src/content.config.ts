@@ -21,6 +21,7 @@ const work = defineCollection({
     summary: z.string(),
     client: z.string(), // can be anonymized, e.g. "Home-services agency"
     industry: z.string(),
+    location: z.string().optional(), // e.g. "Florida, USA"; shown on cards and the case study
     category: z.enum(['n8n', 'Make.com', 'Voice agents', 'GoHighLevel', 'AI agents', 'Web']),
     stack: z.array(z.string()),
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),

@@ -1,0 +1,32 @@
+---
+title: Bar inventory system that deducts every sale and flags missing bottles
+summary: Toast sales are mapped to recipes and deducted from stock every 15 minutes, invoices are read into the system, and a weekly report flags large gaps between expected and counted bottles.
+client: Brenton Hitchcock, St. Andy's Sports Pub
+industry: Hospitality
+category: n8n
+stack: [n8n, Toast, Supabase, Google Sheets, Gmail]
+order: 12
+metrics:
+  - value: "5"
+    label: "connected workflows"
+  - value: "15 min"
+    label: "sales deduction cycle"
+---
+A sports pub needed to know what was left in each liquor bottle without a person counting during service. I built five n8n workflows that connect the point-of-sale system, the recipe sheet, supplier invoices and the inventory database.
+
+## What the system does
+
+- Syncs the recipe sheet so every drink knows how much of each bottle it uses
+- Maps Toast menu items to those recipes
+- Pulls Toast orders every 15 minutes and deducts the matching amounts from stock
+- Reads supplier invoice emails and adds the products to the system
+- Closes out a bottle and emails a variance note when one is finished
+- Compares the system against a full inventory count each week and emails only the large gaps, such as a whole bottle missing
+
+## What changed after testing on site
+
+The first design asked staff to confirm every empty bottle. On a live call we found that staff cannot stop service to do that, so I moved to a weekly reconciliation. The empty-bottle alert now only informs, and the weekly report goes to the pub's own inbox.
+
+## Result
+
+The contract was completed with a 5.0 rating, and the same client came back for a second project. His review: "Second time using George, he is great. Don't pass him by."

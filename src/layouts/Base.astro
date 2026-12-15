@@ -114,6 +114,22 @@ const graph = Astro.url.pathname === '/' ? [person, business, ...jsonLd] : jsonL
       const onScroll = () => header?.classList.toggle('scrolled', scrollY > 12);
       onScroll(); addEventListener('scroll', onScroll, { passive: true });
 
+
+      // First-party click tracking (no cookies, no personal data)
+      const send = (n: string, l = '') => { try { navigator.sendBeacon('/api/e', JSON.stringify({ n, p: location.pathname, l })); } catch {} };
+      document.addEventListener('click', (e) => {
+        const t = (e.target as HTMLElement).closest('a,button') as HTMLElement | null; if (!t) return;
+        const a = t as HTMLAnchorElement, href = a.getAttribute?.('href') || '';
+        if (/calendly\.com|\/book/.test(href)) send('book_click', t.textContent?.trim().slice(0, 40));
+        else if (/wa\.me/.test(href)) send('chat_click');
+        else if (href.includes('upwork.com')) send('upwork_click');
+        else if (href.endsWith('.json')) send('workflow_download', href);
+        else if (t.hasAttribute('data-play')) send('replay_play');
+        else if (t.hasAttribute('data-node')) send('replay_step');
+        else if (t.hasAttribute('data-search-open')) send('search_open');
+        else if (t.matches('[data-bform] button[type=submit]')) send('builder_use');
+      }, { passive: true });
+
       // Theme toggle
       document.querySelectorAll('[data-theme-toggle]').forEach((b) =>
         b.addEventListener('click', () => {

@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import testimonials from '../data/testimonials.json';
+import { freeWorkflows as workflows } from '../data/workflows';
+const work = await getCollection('work');
+const blog = await getCollection('blog', (p) => !p.data.draft);
+const tools = new Set(work.flatMap((w) => w.data.stack.map((t) => t.replace(/^Make\.com$/, 'Make'))));
+const items = [
+  [String(work.length), 'published case studies'],
+  [String(tools.size), 'tools used in those builds'],
+  [String(workflows.length), 'free workflows to download'],
+  [String(testimonials.length), 'client reviews'],
+  [String(blog.length), 'guides on the blog'],
+];
+---
+<section class="container-x py-6" aria-label="Facts about this site">
+  <ul class="grid grid-cols-2 md:grid-cols-5 border-y border-line divide-x divide-line">
+    {items.map(([n, l]) => <li class="px-4 py-5"><p class="font-display text-3xl font-extrabold">{n}</p><p class="text-xs text-muted mt-1">{l}</p></li>)}
+  </ul>
+</section>

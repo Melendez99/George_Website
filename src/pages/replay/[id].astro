@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import RunReplay from '../../components/RunReplay.astro';
+import { replays } from '../../data/replays';
+import { SITE } from '../../config';
+export function getStaticPaths() { return replays.map((r) => ({ params: { id: r.id }, props: { r } })); }
+const { r } = Astro.props;
+---
+<Base title={`Click through a real run: ${r.title}`} description={`${r.blurb} Click each step to see the data it passes on (sample data).`}>
+  <div class="container-x pt-36">
+    <a href="/#replay" class="text-sm text-muted hover:text-link">← All replays</a>
+    <h1 class="text-4xl md:text-5xl mt-4">{r.title}</h1>
+  </div>
+  <RunReplay only={r.id} />
+  <section class="container-x pb-20 text-center">
+    <p class="text-muted max-w-xl mx-auto">Want something like this for your business? Describe the task and get a draft, or book a free call.</p>
+    <div class="mt-5 flex gap-3 justify-center flex-wrap"><a href="/automation-cost-calculator" class="btn btn-ghost">Draft my workflow</a><a href={SITE.bookUrl} target="_blank" rel="noopener" class="btn btn-primary">Book a call <span class="arrow">→</span></a></div>
+  </section>
+</Base>
