@@ -1,0 +1,82 @@
+---
+title: "Automating real estate lead follow-up with AI"
+description: How real estate agents and small agencies can use n8n or Make with an AI model to reply to new property leads fast, sort them and stay in touch.
+date: 2026-12-16
+tags:
+  - Real estate
+  - Leads
+  - Automation
+cover: /images/blog/automate-real-estate-lead-follow-up-ai/cover.png
+draft: false
+---
+Real estate lead follow-up can be automated by connecting your lead sources to a workflow tool such as n8n or Make.com, which sends a fast first reply, uses an AI model to sort the lead, alerts the right agent and schedules the next contact. This guide is for independent agents and small agencies who get enquiries from portals, ads, websites and social media and cannot answer all of them at once.
+
+## Why does lead follow-up matter in real estate?
+
+Enquiries come in at all hours, and the person who replies first often gets the conversation. A buyer who asks about a listing may message several agents on the same day. Automation does not replace your judgement or your relationships. It makes sure nobody waits hours for a first answer and nothing gets forgotten after the first reply.
+
+## What can an automated follow-up workflow do?
+
+A good workflow handles the repetitive steps and leaves the personal ones to you.
+
+- Send a first reply within minutes, by email or a messaging channel the lead used
+- Record the lead in a CRM, Airtable base or Google Sheet without retyping
+- Ask an AI model to read the message and label it, for example buyer, seller, renter or investor
+- Pull out details such as budget, area, timeline and property type
+- Alert the right agent when a lead looks urgent
+- Schedule reminders and later check-in messages
+- Offer a booking link for a viewing or a call
+
+## How does it work step by step?
+
+An automation tool runs the same sequence for every lead, and an AI model handles the reading and sorting.
+
+![Flow chart of real estate lead follow-up: new enquiry arrives, details saved, AI sorts the lead, agent alerted and follow-up scheduled](/images/blog/automate-real-estate-lead-follow-up-ai/flow.webp)
+
+1. A trigger fires when an enquiry arrives from a website form, a portal email, an ad lead form or a social media message.
+2. The workflow cleans the details and checks whether the person is already in your records.
+3. An AI model such as Claude or an OpenAI model reads the message and returns a label, the key details and a short summary.
+4. The lead is saved to your CRM or table with that information.
+5. A first reply goes out, written from a template you approved, with the lead's name and the property they asked about.
+6. A router alerts the agent straight away for urgent or high-value leads, and puts the rest into a slower follow-up sequence.
+7. Reminders are created so every lead gets a human check-in.
+
+## Should the AI write the replies?
+
+For the first version, use approved templates and let the AI fill in only simple details. Free-form AI replies can state wrong facts about a property, such as price or availability. If you do let a model draft replies, save them as drafts for an agent to review, and give the model only facts from your own listing data.
+
+## How do you handle leads that go quiet?
+
+Plan a short, polite sequence and stop it when the lead replies. For example, a gentle check-in after a few days, a useful note about the area or process later on, and a final message that leaves the door open. The workflow should stop all messages as soon as the lead answers or asks to be removed, and mark that person so they are never contacted again.
+
+## What do you need to get started?
+
+- An automation tool such as n8n or Make.com (see [Zapier vs Make vs n8n](/blog/zapier-vs-make-vs-n8n-comparison) if you are choosing)
+- Your lead sources, such as a website form, portal email notifications or an ad lead form
+- A place to store leads, such as a CRM, Airtable or Google Sheets
+- Access to an AI model through its API
+- Approved message templates written in your own voice
+- A written list of what counts as an urgent lead
+- Error alerts so a failed run does not silently lose a lead, as covered in [n8n error handling workflows](/blog/n8n-error-handling-workflows)
+
+## What rules should you check first?
+
+Check the local rules on texting, calls, email marketing and data privacy before you send anything automatically. Many places require consent before you message someone, and people must be able to opt out. Also check the terms of any portal or social platform you pull leads from, since some limit how enquiry data can be used. Tell people how their information is used.
+
+For the basic pattern behind this workflow, see [how to automate lead follow-up with n8n](/blog/automate-lead-follow-up-n8n). For examples from property clients, see my [real estate automation work](/industries/real-estate).
+
+## FAQ
+
+**Can I automate real estate lead follow-up without a CRM?**
+
+Yes. A Google Sheet or an Airtable base can hold your leads, statuses and follow-up dates. A CRM becomes more useful as the number of leads and agents grows.
+
+**Will automated replies feel impersonal to buyers and sellers?**
+
+They can if they are generic. Keep messages short, use the lead's name and the property they asked about, and make it easy to reach a real person. Use automation for speed and reminders, and keep the conversation itself human.
+
+**Which is better for this, n8n or Make.com?**
+
+Both can do it. Make.com is often quicker to start with visually, and n8n gives more control and can be self-hosted. The right choice depends on your volume, budget and how comfortable you are with technical setup.
+
+If you want a lead follow-up workflow built for your agency, [book a call](/book).
