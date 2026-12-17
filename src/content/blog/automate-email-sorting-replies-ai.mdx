@@ -1,0 +1,70 @@
+---
+title: "How to automate email sorting and replies with AI"
+description: "How a small business can sort incoming email into categories and draft replies with AI using n8n, Make or Zapier, with review steps and privacy tips."
+date: 2026-12-17
+tags:
+  - Automation
+  - Email
+cover: /images/blog/automate-email-sorting-replies-ai/cover.png
+draft: false
+---
+You can automate email sorting by sending each new message to an AI model that labels it, such as enquiry, invoice, support request or spam, then letting a workflow apply the label, route the message and draft a reply for you to approve. Tools such as n8n workflow automation, Make.com or Zapier connect your inbox to an AI model like Claude or OpenAI. This guide is for owners and office managers whose shared inbox takes up too much of the day.
+
+## What can AI actually do with my inbox?
+
+AI can read a message, decide which category it belongs to, pull out details such as a name, order number or date, and write a draft reply in your tone. It cannot know facts you never gave it. For anything about prices, policies or availability, the workflow has to look up the answer in your own documents or systems, or leave a gap for a person to fill in.
+
+## Should the AI send replies on its own?
+
+For most small businesses, no, at least not at first. The safest setup saves the reply as a draft and lets a person check it before sending. Fully automatic replies suit only narrow cases, such as confirming that a message was received. Once a category has produced good drafts for a few weeks, you can decide whether to let that one category send by itself.
+
+## How do I decide the categories?
+
+Start with five to eight categories that match how your team already handles mail. Typical examples are new enquiry, existing customer question, invoice or payment, supplier, partnership pitch and spam. Give the AI a short definition of each, plus an "other" category for anything unclear. Messages that land in "other" go to a person, which keeps mistakes visible instead of hidden.
+
+## Which tool should I use: n8n, Make or Zapier?
+
+Any of the three can do it, so pick the one you already use. Zapier is the quickest to set up for a single Gmail or Outlook inbox. Make gives you a clear visual map when you want branches for each category. n8n suits you when you want more control or want to host the workflow yourself. My [comparison of Zapier, Make and n8n](/blog/zapier-vs-make-vs-n8n-comparison) explains the trade-offs in plain words.
+
+## How do I keep customer data safe?
+
+Send the AI only what it needs, and check where your provider stores and processes data. Emails can hold personal details, so read your AI provider's data terms and check local privacy rules before you connect a live inbox. Avoid sending attachments, payment details or health information through the workflow unless you have confirmed that it is allowed.
+
+## How it works: an AI email sorting workflow
+
+1. A new email arrives in your inbox and triggers the workflow.
+2. The workflow sends the sender, subject and body text to an AI model with your category list.
+3. The AI returns one category and, where relevant, the key details it found.
+4. The workflow applies a label, then routes the message to the right person or folder.
+5. For categories that need a reply, the AI writes a draft that is saved for review.
+6. A person checks the draft, edits it if needed and sends it.
+
+![Flow diagram of six steps to sort and reply to email with AI: new email, send to AI, get category, label and route, draft reply, human review](/images/blog/automate-email-sorting-replies-ai/email-flow.webp)
+
+## What you need before you start
+
+* A business inbox on Gmail, Outlook or similar that your automation tool can connect to.
+* A written list of categories, each with a one-line definition.
+* Approved wording or example replies, so drafts sound like you.
+* An account with an AI provider such as Claude or OpenAI, and an API key.
+* A person responsible for checking drafts and reviewing mistakes each week.
+
+## FAQ
+
+**Is it safe to let AI read my customer emails?**
+
+It can be, if you choose a provider whose data terms you have read and you send only the text the task needs. Rules differ by country and by industry, so check your local privacy requirements before connecting a live inbox. Start with a test inbox or a small set of non-sensitive messages.
+
+**What happens when the AI gets a category wrong?**
+
+It will sometimes, so build in a safety net. Route unclear messages to a person, keep a log of every label the AI applied, and review that log weekly. When you see the same mistake twice, adjust the category definitions or add an example to the instructions.
+
+**Will the replies sound like me?**
+
+They can come close if you give the AI a few real replies as examples and a short note on tone. Review the first batch closely and keep editing the instructions until the drafts need only small changes. Always keep a person in the loop for sensitive or high-value messages.
+
+## Where to go next
+
+If you are new to the idea, read [what an AI agent is and what it can do for a small business](/blog/what-is-an-ai-agent-small-business). To keep a workflow like this from failing quietly, see [n8n error handling workflows](/blog/n8n-error-handling-workflows).
+
+Want your inbox sorted without adding risk? [Book a call](/book) and we can map the categories, the review step and the right tool for your business.

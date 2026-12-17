@@ -24,7 +24,7 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] AI lead scoring: how to rank leads automatically | AI agents | Lead scoring
 - [x] How to send review requests automatically after a job | Automation | Reviews
 - [x] Automating real estate lead follow-up with AI | Real estate | Leads
-- [ ] How to automate email sorting and replies with AI | Automation | Email
+- [x] How to automate email sorting and replies with AI | Automation | Email
 - [ ] Stripe payment automation with n8n: confirmations and receipts | n8n | Stripe
 - [ ] What a free automation audit should cover | Consulting | Audit
 - [ ] n8n webhooks explained for beginners | n8n | Webhooks
