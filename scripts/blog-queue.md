@@ -26,7 +26,7 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] Automating real estate lead follow-up with AI | Real estate | Leads
 - [x] How to automate email sorting and replies with AI | Automation | Email
 - [x] Stripe payment automation with n8n: confirmations and receipts | n8n | Stripe
-- [ ] What a free automation audit should cover | Consulting | Audit
+- [x] What a free automation audit should cover | Consulting | Audit
 - [ ] n8n webhooks explained for beginners | n8n | Webhooks
 - [ ] How to automate YouTube to Shorts clips | Content | Video
 - [ ] Supabase vs Airtable for automation projects | Supabase | Airtable
