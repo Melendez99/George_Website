@@ -27,7 +27,7 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] How to automate email sorting and replies with AI | Automation | Email
 - [x] Stripe payment automation with n8n: confirmations and receipts | n8n | Stripe
 - [x] What a free automation audit should cover | Consulting | Audit
-- [ ] n8n webhooks explained for beginners | n8n | Webhooks
+- [x] n8n webhooks explained for beginners | n8n | Webhooks
 - [ ] How to automate YouTube to Shorts clips | Content | Video
 - [ ] Supabase vs Airtable for automation projects | Supabase | Airtable
 - [ ] How to document an automation so your team can maintain it | Automation | Handover

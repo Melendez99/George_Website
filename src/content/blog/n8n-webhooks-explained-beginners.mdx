@@ -1,0 +1,78 @@
+---
+title: "n8n webhooks explained for beginners"
+description: An n8n webhook is a web address that starts a workflow when another app sends it data. Here is how it works, what you need and how to test it safely.
+date: 2026-12-20
+tags:
+  - n8n
+  - Webhooks
+  - Automation
+cover: /images/blog/n8n-webhooks-explained-beginners/cover.png
+draft: false
+---
+An n8n webhook is a web address that starts a workflow the moment another app sends it data. Instead of n8n checking an app every few minutes, the app tells n8n straight away when something happens, such as a form submission or a new payment.
+
+This guide is for small business owners and first-time builders using n8n workflow automation who keep seeing the word "webhook" and want to know what it means in practice.
+
+## What is a webhook in n8n?
+
+A webhook in n8n is a URL that belongs to one of your workflows. When another tool sends an HTTP request to that URL, n8n receives the data and runs the workflow. The Webhook node is the first node in the workflow, and everything the sender included, such as a name, an email or an order number, is available to the next nodes.
+
+Think of it as a mail slot for your workflow. Anything posted through the slot gets processed.
+
+## How is a webhook different from polling?
+
+A webhook pushes data to n8n when an event happens, while polling asks an app for new data on a timer. Polling is simple but slower, because you only see a change at the next check. A webhook is usually faster and avoids repeated empty checks. Not every app can send webhooks, so polling is still the fallback for those.
+
+## How does an n8n webhook work, step by step?
+
+1. You add a Webhook node to a new workflow and choose the HTTP method, usually POST.
+2. n8n gives you two URLs: a test URL and a production URL.
+3. You paste one of them into the app that will send the data, such as a form tool or payment platform.
+4. Something happens in that app, and it sends a request to the URL.
+5. n8n receives the request and runs the workflow with the data.
+6. The workflow does its job, for example adding a row to a sheet or sending a message, and can send a reply back.
+
+![A flow showing how an n8n webhook receives data and runs a workflow](/images/blog/n8n-webhooks-explained-beginners/webhook-flow.webp)
+
+## What is the difference between the test URL and the production URL?
+
+The test URL only listens while you click "Listen for test event" in the editor, and it shows you the incoming data on screen. The production URL works only when the workflow is switched to active. Use the test URL while you build, then switch to the production URL in the sending app before you go live. Forgetting that swap is the most common beginner mistake.
+
+## What do you need to set one up?
+
+- An n8n instance, either cloud or self-hosted. If you self-host, the instance must be reachable from the internet over HTTPS for outside apps to reach it.
+- An app that can send a webhook, or a way to make an HTTP request
+- A sample of the data so you can check the fields
+- A plan for what the workflow should do with the data
+
+## How do you keep a webhook safe?
+
+Anyone who knows the URL can send data to it, so treat it like a password. n8n lets you add authentication to the Webhook node, such as basic auth or a header token. Check the sender's own documentation for how it proves a message is genuine, for example a signature, and verify that where the sender supports it. Do not post webhook URLs in public places.
+
+Also check your local rules on data privacy before you collect personal details through a webhook, and on texting or calling anyone your workflow contacts.
+
+## What goes wrong most often?
+
+- The workflow is not active, so the production URL does nothing.
+- The test URL was left in the sending app.
+- The sender uses a different method than the node expects, such as GET instead of POST.
+- The data arrives in a different shape than you assumed, so a later node cannot find the field.
+- Nobody checks failed runs. Set up an error workflow so you hear about failures. See [n8n error handling for workflows](/blog/n8n-error-handling-workflows).
+
+For a worked example of an event-triggered build, read [how to set up missed call text back with n8n and Twilio](/blog/missed-call-text-back-n8n-twilio).
+
+## FAQ
+
+**Do I need to code to use an n8n webhook?**
+
+No. The Webhook node is configured in the editor, and many apps let you paste a URL into a settings page. Code only comes in if you want custom handling of the incoming data.
+
+**Can an n8n webhook send a reply?**
+
+Yes. The Webhook node can respond immediately with a simple message, or wait until the workflow finishes and return its result. Which one fits depends on whether the sender needs the outcome.
+
+**Why is my webhook not triggering?**
+
+Check that the workflow is active, that you used the production URL, that the HTTP method matches and that your n8n instance is reachable from the internet. The executions list in n8n shows whether a request arrived at all.
+
+Want help wiring your apps together with n8n? [Book a free call](/book).
