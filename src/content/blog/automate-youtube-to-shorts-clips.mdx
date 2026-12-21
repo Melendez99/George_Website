@@ -1,0 +1,79 @@
+---
+title: How to automate YouTube to Shorts clips
+description: Send each long video to an AI clipping tool, review the clips, then schedule approved ones to YouTube Shorts. Here is the workflow and what you need.
+date: 2026-12-21
+tags:
+  - Content
+  - Video
+  - n8n
+cover: /images/blog/automate-youtube-to-shorts-clips/cover.png
+draft: false
+---
+To automate YouTube to Shorts clips, have a workflow send each new long video to an AI clipping tool, save the returned clips to a review list, and schedule only the approved ones to YouTube Shorts. You can build this with n8n workflow automation or Make, a clipping tool such as Vizard, and a scheduling service.
+
+This guide is for small business owners, coaches and podcasters who already record long videos and want short clips without cutting each one by hand.
+
+## What can you automate in a YouTube to Shorts workflow?
+
+You can automate almost every step between the finished long video and the scheduled post: starting the job, clipping, captioning, saving each clip for review and publishing. The part worth keeping manual is the approval. An AI tool can suggest a moment that sounds good but cuts off a sentence or drops the context that made it true.
+
+## How does an automated clipping workflow work, step by step?
+
+1. A trigger notices a new video, for example a new upload on your channel or a file added to a cloud folder.
+2. The workflow sends the video link or file to the clipping tool through its API.
+3. The tool processes the video, then reports back through a webhook, or your workflow checks until the clips are ready.
+4. Each clip is saved as a row in Notion, Airtable or Google Sheets with its title and link.
+5. You watch the clips and mark the good ones as approved.
+6. The workflow schedules approved clips, spread across the calendar instead of all at once.
+7. Failed jobs are marked and you get an alert, so nothing disappears silently.
+
+![Flow from a new long video through AI clipping and human approval to a scheduled YouTube Short](/images/blog/automate-youtube-to-shorts-clips/clip-flow.webp)
+
+If webhooks are new to you, start with [n8n webhooks explained for beginners](/blog/n8n-webhooks-explained-beginners).
+
+## What do you need to set it up?
+
+- Long videos that you own or have permission to reuse
+- An automation platform such as n8n or Make
+- A clipping tool with an API, and an account plan that covers your video hours
+- A place to review clips, such as Notion, Airtable or a spreadsheet
+- A way to publish, either a scheduling service or the YouTube Data API
+- One person who is responsible for approving clips
+
+## What are YouTube's rules for Shorts length and shape?
+
+A Short needs a square or vertical video, and it can be up to three minutes long, according to [YouTube Help](https://support.google.com/youtube/answer/15424877). Set your clipping tool to vertical 9:16 output. A wide 16:9 clip is treated as a normal video.
+
+Watch out for music and borrowed footage. YouTube Help says a Short longer than one minute with an active copyright claim is blocked. Check the current rules before you publish, because they change.
+
+## Can you publish Shorts automatically?
+
+Yes, you can, either through a scheduling service connected to your channel or through the YouTube Data API. Before you rely on it, upload one test clip and check that it appears with the visibility and title you expected. Also check the current limits and verification requirements of whichever service or API you use.
+
+## What goes wrong most often?
+
+- Clip links from the tool expire before anyone approves them. Copy approved clips, or all clips, to your own storage.
+- The source file is not accessible to the tool, so the job fails.
+- Faces or slides get cropped out when a wide video is made vertical. Watch each clip before approving it.
+- Captions misspell names and product terms.
+- Nobody checks failed runs. See [n8n error handling for workflows](/blog/n8n-error-handling-workflows).
+
+## Has George built this?
+
+Yes. For a media client, George built n8n workflows that pick up new videos from a Google Drive folder, send them to Vizard for clipping, save each clip to Notion for approval and schedule the approved ones through Ayrshare. YouTube Shorts was added later, along with Instagram Reels and LinkedIn. That build starts from Drive, not from a YouTube channel. Read the [clip pipeline case study](/work/tiktok-content-pipeline).
+
+## FAQ
+
+**Can I turn an existing YouTube video into Shorts automatically?**
+
+Yes, if your clipping tool accepts it. Vizard's API, for example, accepts standard YouTube video links, though not live videos. Only clip videos you own or have permission to use.
+
+**Should AI-generated clips be posted without review?**
+
+It is better to review them. A short approval step catches clipped sentences, wrong captions and statements that mislead without their context.
+
+**Do I need to code to automate Shorts clips?**
+
+Not necessarily. n8n and Make are visual tools, but you will need to set up API keys, map fields between steps and test how failures are handled.
+
+Want your long videos turned into a clip pipeline with an approval step? [Book a free call](/book).
