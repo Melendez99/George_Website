@@ -1,0 +1,74 @@
+---
+title: "How to back up your n8n workflows (and restore them)"
+description: Back up n8n by exporting workflows as JSON, saving your encryption key and database, and storing copies off the server. Here is a simple routine.
+date: 2026-12-22
+tags:
+  - n8n
+  - Backups
+  - Reliability
+cover: /images/blog/how-to-back-up-n8n-workflows/cover.png
+draft: false
+---
+To back up n8n, export your workflows as JSON files, save your encryption key and credentials safely, and keep copies somewhere other than the server that runs n8n. Then test a restore once, because a backup you have never restored is only a guess.
+
+This guide is for small business owners and freelancers who run n8n workflow automation, either self-hosted or on n8n Cloud, and want to avoid losing work after a crash, a bad edit or a server change.
+
+## Why should you back up n8n workflows?
+
+Your workflows are the system. If a server disk fails, an update goes wrong or someone deletes a workflow by mistake, rebuilding from memory takes far longer than restoring a file. Backups also give you a record of what a workflow looked like before a change. For more on keeping automations understandable, see [how to document an automation so your team can maintain it](/blog/document-automation-team-maintain).
+
+## What do you actually need to back up?
+
+You need four things, and people often save only the first.
+
+- **Workflows.** Each one can be exported as a JSON file.
+- **Credentials.** Exports normally hold credential names, not the secrets, so you must keep the secrets in a password manager or re-enter them after a restore.
+- **The encryption key.** Self-hosted n8n encrypts stored credentials with a key. Without it, a restored database cannot be read. Check the n8n documentation for the setting name for your version.
+- **The database.** Self-hosted n8n keeps workflows, credentials and execution history in a database, so a database backup covers most of the list.
+
+## How does an n8n backup work, step by step?
+
+1. Decide how often to back up. Daily suits most small setups, and sooner if you edit often.
+2. Export your workflows as JSON, either from the editor or with the n8n command line tools on a self-hosted install.
+3. Save the encryption key and your credential secrets in a password manager.
+4. Copy the files to a place away from the n8n server, such as a private Git repository or cloud storage.
+5. Name files with the date so you can pick an older version.
+6. Restore into a test n8n instance and check the workflow opens and runs.
+
+![Four step flow: export workflows, save the encryption key, store copies off the server, test a restore](/images/blog/how-to-back-up-n8n-workflows/backup-flow.webp)
+
+## Can n8n back itself up?
+
+Yes, with a workflow. n8n has nodes that can read your workflows through its own API, and you can send the results to Git hosting or cloud storage on a schedule. Treat this as one layer, not the only one, because a backup workflow that runs on the same server dies with it. Some n8n plans also include built-in source control features, so check what your plan offers.
+
+## What is different on n8n Cloud and on self-hosted?
+
+On n8n Cloud, the provider runs the infrastructure, so confirm in your plan details what they back up and for how long, and still export your workflows yourself. On a self-hosted install, backups are your job: database, encryption key and any files the workflows use. If you are still choosing, read [n8n self-hosted vs n8n cloud](/blog/n8n-self-hosted-vs-cloud).
+
+## What do you need to get started?
+
+- Access to your n8n editor, or to the server if self-hosted
+- A private place to store backups, such as a private Git repository
+- A password manager for secrets and the encryption key
+- A second n8n instance, even a local one, to test restores
+- A calendar reminder to check the backups still run
+
+## How do you keep backups safe?
+
+Workflow files can contain URLs, IDs and sometimes pasted keys, so store them privately and limit who can open them. Do not commit secrets to a public repository. If your workflows handle personal data, check your local data privacy rules before storing copies in another service.
+
+## FAQ
+
+**Do n8n exports include my passwords and API keys?**
+
+Normally not. Exports reference credentials by name, so you re-create or re-link the secrets after importing. Keep the real secrets in a password manager.
+
+**How often should I back up n8n?**
+
+Back up on a schedule that matches how often you change things. Daily works for many small teams, and you should also export before any big edit or upgrade.
+
+**Is a database backup enough on its own?**
+
+For self-hosted n8n it covers most data, but you also need the encryption key, or the saved credentials cannot be decrypted after a restore.
+
+Want a second pair of eyes on your n8n setup? [Book a free call](/book).

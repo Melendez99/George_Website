@@ -42,3 +42,4 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] Webhooks vs APIs: what small business owners need to know | Automation | Basics
 - [x] Prompt tips for reliable AI agents in n8n | n8n | Prompts
 - [x] How to automate Google Calendar bookings with AI | AI agents | Calendar
+- [x] How to back up your n8n workflows (and restore them) | n8n | Backups
