@@ -1,0 +1,78 @@
+---
+title: "How to automate Telegram alerts from your workflows"
+description: Use a Telegram bot and n8n to get instant alerts for new leads, failed workflows and payments. Here is how to set it up in a few steps.
+date: 2026-12-22
+tags:
+  - n8n
+  - Telegram
+  - Alerts
+cover: /images/blog/automate-telegram-alerts-n8n-workflows/cover.png
+draft: false
+---
+To automate Telegram alerts, create a Telegram bot with BotFather, find your chat ID, add the bot's token to n8n and put a Telegram node at the point in your workflow where you want a message sent. You then get a phone notification when a lead arrives, a payment lands or a workflow fails.
+
+This guide is for small business owners and builders who use n8n workflow automation and want a simple, fast way to be told when something needs attention.
+
+## Why use Telegram for workflow alerts?
+
+Telegram is free to use, messages arrive quickly and bots are easy to create. A message on your phone is harder to miss than an email buried in your inbox. You can send alerts to a private chat, a group or a channel, so the right people see them.
+
+## How do you set up a Telegram bot, step by step?
+
+1. In Telegram, search for the official BotFather account and start a chat.
+2. Send the command to create a new bot and choose a name and username.
+3. BotFather gives you a token. Treat it like a password.
+4. Start a chat with your new bot, or add it to a group.
+5. Find your chat ID, for example by using a Telegram trigger in n8n or a bot that reports IDs.
+6. In n8n, add a Telegram credential using the token.
+7. Add a Telegram node, choose the send message action, enter the chat ID and write the message.
+8. Test it by running the workflow once.
+
+![Flow showing an n8n workflow sending an alert to a Telegram chat through a bot](/images/blog/automate-telegram-alerts-n8n-workflows/telegram-flow.webp)
+
+## What alerts are worth sending?
+
+- A new lead from a form or ad, with name and source
+- A paid invoice or failed payment, see [Stripe payment automation with n8n](/blog/stripe-payment-automation-n8n)
+- A workflow error, with the workflow name and the failing step
+- A booking, cancellation or no-show
+- A daily summary at a set time
+
+## How do you alert yourself when a workflow fails?
+
+Create a separate error workflow that starts with n8n's Error Trigger node and ends with a Telegram message. Then set it as the error workflow in your main workflows' settings. The message can include the workflow name and the error text. For the full approach, read [n8n error handling for workflows](/blog/n8n-error-handling-workflows).
+
+## What do you need before you start?
+
+- An n8n instance
+- A Telegram account on your phone
+- A bot token from BotFather, stored in n8n credentials
+- The chat ID of where messages should go
+- A decision on who should receive which alerts
+
+## How do you keep alerts useful?
+
+Too many alerts get ignored. Send only messages that need a decision or action, keep them short and put the key detail first. Use one chat for urgent items and another for daily summaries. Avoid putting sensitive personal data in messages, and remember that anyone in the chat can read them.
+
+## What goes wrong most often?
+
+- The bot cannot message you until you have started a chat with it.
+- The chat ID for a group is different from your personal one, and may be negative.
+- The token was shared publicly. If that happens, revoke it in BotFather and make a new one.
+- The workflow is inactive, so triggers never fire.
+
+## FAQ
+
+**Is a Telegram bot free?**
+
+Creating a bot is free. Check Telegram's current terms for any limits that apply to your usage.
+
+**Can I send alerts to a team?**
+
+Yes. Add the bot to a group and use the group's chat ID.
+
+**Can I use WhatsApp or Slack instead?**
+
+Yes. n8n supports other channels as well. Telegram is popular because setup is quick.
+
+Want alerts and monitoring built into your workflows? [Book a free call](/book).

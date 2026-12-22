@@ -1,0 +1,76 @@
+---
+title: "Supabase vs Airtable for automation projects"
+description: Airtable suits fast, visual team workflows. Supabase suits custom apps and larger data. Here is how to choose for an automation project.
+date: 2026-12-22
+tags:
+  - Supabase
+  - Airtable
+  - Automation
+cover: /images/blog/supabase-vs-airtable-automation-projects/cover.png
+draft: false
+---
+Choose Airtable when a non-technical team needs to see and edit records in a friendly grid and you want to be live quickly. Choose Supabase when you need a real database behind a custom app, finer control over who can read what, or data that will grow beyond a simple spreadsheet-style base.
+
+This guide is for small business owners and builders who connect tools with n8n workflow automation or Make and need somewhere to keep the data.
+
+## What is the difference between Supabase and Airtable?
+
+Airtable is a spreadsheet-style database with views, forms and interfaces that anyone can learn in an afternoon. Supabase is a hosted Postgres database with an API, user login, file storage and security rules. Airtable is built for people clicking around. Supabase is built for developers and apps, although you can browse its tables in a dashboard too.
+
+## When is Airtable the better choice?
+
+Airtable is better when the people using the data are not developers. Sales, operations and support staff can filter, sort, comment and build their own views without asking anyone. Its native connections in Make and n8n are simple to set up, and a lightweight CRM or content calendar can be running in a day. See [how to use Airtable as a lightweight CRM with automation](/blog/airtable-lightweight-crm-automation).
+
+## When is Supabase the better choice?
+
+Supabase is better when the data feeds a product, a customer portal or an AI agent that needs memory. It gives you proper tables, relationships, SQL queries and row level security, which lets you control which user sees which rows. If you are building a multi-client system, that control matters. George used Supabase for conversation memory in the [missed call text back and AI booking agent build](/work/missed-call-booking).
+
+## How do they compare on automation?
+
+| Question | Airtable | Supabase |
+| --- | --- | --- |
+| Who edits the data? | Anyone on the team | Mostly developers, or through an app you build |
+| Setup speed | Very fast | Slower, you design the tables |
+| Custom apps and logins | Limited | Built in |
+| Complex queries | Basic formulas and filters | Full SQL |
+| Cost and limits | Plan limits apply, check current pricing | Plan limits apply, check current pricing |
+
+Pricing and record limits for both change over time, so check each vendor's pricing page before you commit.
+
+## How do you choose, step by step?
+
+1. Write down who will open the data every day and how technical they are.
+2. List what the data must do: feed a report, power an app, store AI chat memory, or just track leads.
+3. Estimate how fast it will grow and how many users need separate access.
+4. Pick the simpler tool that covers those needs, not the most powerful one.
+5. Build one small automation on it and test before moving everything.
+
+![Flow showing how to decide between Airtable and Supabase for an automation project](/images/blog/supabase-vs-airtable-automation-projects/choose-flow.webp)
+
+## What do you need to get started?
+
+- A list of the records you track and the fields each one needs
+- An automation platform such as n8n or Make
+- API credentials for the database you pick
+- A decision on who may view and edit each table
+- A backup plan, such as a regular export
+
+## Can you start with Airtable and move to Supabase later?
+
+Yes. Many teams prototype in Airtable and move to Supabase once the process is proven. Plan for it by keeping field names clean, avoiding formulas that hide logic, and writing down how records link to each other. The move takes real work, so do not treat it as a one-click export.
+
+## FAQ
+
+**Is Supabase harder to use than Airtable?**
+
+For non-developers, yes. You design tables and permissions yourself. Developers often find it faster once they know SQL, because there is less to work around.
+
+**Can n8n and Make connect to both?**
+
+Yes. Both n8n and Make can work with Airtable and Supabase, either through built-in modules or through HTTP requests to their APIs. Check the current module list for your platform.
+
+**Which is better for AI agents?**
+
+If the agent only needs a table of leads or tasks, Airtable is enough. If it needs chat memory, search over many records or per-user data, Supabase is usually the better fit.
+
+Not sure which one fits your project? [Book a free call](/book).

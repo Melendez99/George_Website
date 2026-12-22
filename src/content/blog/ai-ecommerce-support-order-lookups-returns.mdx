@@ -1,0 +1,78 @@
+---
+title: "AI for e-commerce support: order lookups and returns"
+description: An AI support agent can look up orders and start returns using your store data. Here is how it works, where to set limits and what to test.
+date: 2026-12-22
+tags:
+  - E-commerce
+  - Support
+  - AI agents
+cover: /images/blog/ai-ecommerce-support-order-lookups-returns/cover.png
+draft: false
+---
+An AI e-commerce support agent can answer "where is my order?" by looking up the order in your store, and it can start a return by following your return rules and creating a request for your team. It works best on routine questions, with a human taking over anything unusual.
+
+This guide is for online store owners using platforms such as WooCommerce or Shopify who want to cut repetitive support messages without losing control.
+
+## What can an AI support agent do for an online store?
+
+It can answer questions about order status, shipping times, return policy and product details. With access to your store through an API, it can fetch a specific order after checking the customer's details. It can also collect return information and create a ticket or return request for a person to approve.
+
+## How does an order lookup work, step by step?
+
+1. A customer sends a message through chat, email or WhatsApp.
+2. The workflow passes the message to an AI agent with your support rules.
+3. The agent asks for the order number and the email used.
+4. A tool step looks up the order in your store and returns only the needed fields.
+5. The agent replies with the status and tracking link.
+6. If the lookup fails or the question is unusual, the case goes to a human.
+
+![Flow showing an AI support agent looking up an order and handing off to a human when needed](/images/blog/ai-ecommerce-support-order-lookups-returns/support-flow.webp)
+
+## How should returns be handled?
+
+Let the agent collect the order number, the item and the reason, and check them against your written return policy. Then create a return request for your team to approve rather than letting the agent issue refunds. Money movements should stay with a person or a tightly controlled step.
+
+## What limits should you set?
+
+- Verify the customer before showing order details, for example order number plus email.
+- Give the agent only the data it needs, never full customer records.
+- Write your policies in the prompt and tell the agent to say "I will pass this to the team" when unsure.
+- Block refunds, discounts and policy exceptions unless a person approves.
+- Log every conversation so you can review mistakes.
+
+## What do you need to set it up?
+
+- A store with an API, such as WooCommerce or Shopify
+- An automation platform such as n8n or Make
+- An AI model API key
+- Your return, shipping and refund policies written clearly
+- A chat channel and a helpdesk or shared inbox for handoffs
+
+## Where can you learn the building blocks?
+
+The same pieces appear in other builds. George's [missed call text back and AI booking agent](/work/missed-call-booking) shows an AI agent that keeps conversation memory and acts on a connected system. For the underlying approach, read [what is an AI agent and what can it do for a small business](/blog/what-is-an-ai-agent-small-business) and [how a RAG chatbot answers from your documents](/blog/rag-chatbot-business-documents).
+
+## What goes wrong most often?
+
+- The agent invents a policy that is not in your documents.
+- Order lookups return nothing because of a formatting mismatch.
+- Customers share more personal data than needed.
+- No one reviews conversations, so errors repeat.
+
+Check your local data privacy and consumer rules, and tell customers when they are talking to an AI.
+
+## FAQ
+
+**Will an AI agent replace my support team?**
+
+It is better thought of as a first line that handles repeated questions. People remain important for complaints, exceptions and anything involving money.
+
+**Can it work on WhatsApp?**
+
+Yes, if you connect the channel, see [how to connect WhatsApp to n8n for customer support](/blog/whatsapp-n8n-customer-support). Check WhatsApp's current business rules.
+
+**How do I stop it giving wrong answers?**
+
+Give it your actual policies, limit what it can do, test with real questions and review conversations regularly.
+
+Want an AI support agent for your store? [Book a free call](/book).

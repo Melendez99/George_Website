@@ -1,0 +1,76 @@
+---
+title: "How to document an automation so your team can maintain it"
+description: Good automation documentation answers what it does, what it connects to and what to do when it breaks. Here is a simple template you can copy.
+date: 2026-12-22
+tags:
+  - Automation
+  - Handover
+  - Documentation
+cover: /images/blog/document-automation-team-maintain/cover.png
+draft: false
+---
+To document an automation so your team can maintain it, write down what it does, what triggers it, which apps and accounts it uses, who owns it and what to do when it fails. One page that answers those questions beats a long manual nobody opens.
+
+This guide is for business owners, operations managers and freelancers who build or inherit workflows in n8n, Make, Zapier or GoHighLevel and want a clean handover.
+
+## Why does automation documentation matter?
+
+Automations fail quietly. A password expires, an app changes a field name, or the person who built the workflow leaves. Without notes, the next person has to reverse-engineer every step before they can fix anything. Documentation turns a two-day investigation into a ten-minute fix.
+
+## What should a one-page automation document include?
+
+- **Name and purpose:** one sentence on what business problem it solves.
+- **Owner:** the person responsible, and a backup.
+- **Trigger:** what starts it, such as a form, a webhook or a schedule.
+- **Steps:** the main stages in plain words.
+- **Connected apps and accounts:** which tools and which login or credential each uses.
+- **Data it touches:** what personal or business data passes through.
+- **Failure plan:** how you find out it failed and what to try first.
+- **Change log:** what changed, when and why.
+
+## How do you write it, step by step?
+
+1. Open the workflow and list the trigger and every app it touches.
+2. Describe each stage in one plain sentence, such as "Adds the lead to the sheet".
+3. Record where credentials live, never the secrets themselves.
+4. Note every rule or filter, such as "Only runs for leads over a set score".
+5. Write what a failure looks like and who gets the alert.
+6. Add a test: how to run it once with sample data.
+7. Save the document where the team already works and link it from the workflow itself.
+
+![Flow showing the steps to document an automation for handover](/images/blog/document-automation-team-maintain/doc-flow.webp)
+
+## How do you document inside the tool?
+
+Most platforms let you label parts of a workflow. In n8n you can rename nodes to say what they do and add sticky notes. In Make you can name modules and add notes. Clear names such as "Check calendar availability" beat the default "HTTP Request 3". In-tool notes help whoever opens the workflow, but they can be lost if the workflow is copied or deleted, so keep a separate document too.
+
+## What should you never put in the document?
+
+Never paste passwords, API keys or tokens. Say where they are stored, for example in the platform's credential manager or your password manager. Also avoid copying customer data into the document.
+
+## What do you need before you start?
+
+- Access to the workflow and its run history
+- A list of connected accounts and who owns them
+- A place to store the document that the whole team can reach
+- Thirty to sixty minutes per workflow
+
+## How often should you update it?
+
+Update the document whenever the workflow changes, and review it on a regular schedule such as every quarter. Add an entry to the change log each time, even for small edits. Pair it with proper alerting, covered in [n8n error handling for workflows](/blog/n8n-error-handling-workflows) and [error handling in Make scenarios](/blog/error-handling-make-scenarios).
+
+## FAQ
+
+**How long should automation documentation be?**
+
+One page is enough for most workflows. Longer, complex systems can have a short overview plus one page per workflow.
+
+**Who should write it?**
+
+The builder writes the first version, and someone who did not build it should read it and try to follow it. Their questions show what is missing.
+
+**Do I need special tools?**
+
+No. A shared document, a wiki page or a Notion page works. What matters is that it is current and easy to find.
+
+Want a workflow built and handed over with clear documentation? [Book a free call](/book).

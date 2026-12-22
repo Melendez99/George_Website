@@ -1,0 +1,75 @@
+---
+title: "How to automate Notion to WordPress publishing"
+description: Write in Notion, mark a page ready, and let n8n create the WordPress draft. Here is the workflow, what you need and what to check before publishing.
+date: 2026-12-22
+tags:
+  - n8n
+  - Notion
+  - WordPress
+cover: /images/blog/automate-notion-to-wordpress-publishing/cover.png
+draft: false
+---
+To automate Notion to WordPress publishing, set up an n8n workflow that watches a Notion database for pages marked "Ready", converts the content into WordPress format, creates a draft post and updates the Notion status. You review the draft in WordPress and publish it yourself.
+
+This guide is for bloggers, marketers and small teams who plan content in Notion and want to stop copying and pasting into WordPress.
+
+## How does Notion to WordPress automation work?
+
+Your Notion database holds one page per post, with properties such as title, status and publish date. The n8n workflow checks that database on a schedule or when triggered, reads each page that is ready, and sends it to WordPress through its REST API. WordPress creates a draft, and the workflow writes the result back to Notion.
+
+## How do you build it, step by step?
+
+1. Create a Notion database with properties for title, status, category and date.
+2. Create a Notion integration and share the database with it.
+3. In WordPress, create an application password for a user with permission to create posts.
+4. In n8n, add a trigger that finds Notion pages with the status "Ready".
+5. Fetch the page content and convert the blocks to HTML or Markdown.
+6. Add a WordPress step that creates a post with the status set to draft.
+7. Update the Notion page to "Drafted" and store the WordPress link.
+8. Send yourself a message so you know a draft needs review.
+
+![Flow showing a Notion page becoming a WordPress draft through n8n](/images/blog/automate-notion-to-wordpress-publishing/notion-wp-flow.webp)
+
+## Should the workflow publish directly?
+
+Creating drafts is safer than publishing live. A draft lets you check formatting, images, links and metadata before anything goes public. Once you trust the workflow and your review process, you can decide whether to publish automatically for low-risk content.
+
+## What can go wrong with the content conversion?
+
+Notion stores content as blocks, and not every block converts cleanly. Tables, toggles, embedded files and callouts may need special handling. Images stored in Notion may use temporary links, so upload images to the WordPress media library instead of linking to them. Test with a post that uses every block type you normally use.
+
+## What do you need to set it up?
+
+- An n8n instance, cloud or self-hosted
+- A Notion workspace with an integration connected to your database
+- A WordPress site with the REST API available and an application password
+- A review habit, such as checking drafts once a day
+- A way to handle SEO fields if you use a plugin, since fields differ by plugin
+
+## How does this relate to full blog engines?
+
+This is the simple version. A bigger build can also research topics, write the draft with AI and fill in SEO fields. George built that for a client, described in the [SEO blog engine for a real-estate business](/work/real-estate-blog-engine). A related walkthrough is [how to automate WordPress blog posts with n8n and AI](/blog/automate-wordpress-blog-posts-n8n-ai).
+
+## What should you check before you publish?
+
+- Headings, links and images display correctly
+- The title and description suit search results
+- Facts, names and numbers are right
+- You have the right to use every image
+- Categories and the publish date are set
+
+## FAQ
+
+**Can I do this with Make or Zapier instead?**
+
+Yes. Make and Zapier both connect Notion and WordPress. The steps are similar, but check each platform's current modules and limits.
+
+**Will formatting come across exactly?**
+
+Not always. Simple text, headings, lists and links usually work well, while complex blocks may need adjustment.
+
+**Is it safe to give n8n access to WordPress?**
+
+Use an application password for a limited user account, store it in n8n's credential manager and revoke it if you stop using the workflow.
+
+Want a content pipeline from Notion to your site? [Book a free call](/book).

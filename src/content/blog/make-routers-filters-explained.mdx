@@ -1,0 +1,75 @@
+---
+title: "Make.com routers and filters explained"
+description: A Make router splits a scenario into paths and a filter decides which data passes. Here is how they work together, with a simple example.
+date: 2026-12-22
+tags:
+  - Make.com
+  - Basics
+  - Automation
+cover: /images/blog/make-routers-filters-explained/cover.png
+draft: false
+---
+In Make.com, a router splits one scenario into several paths, and a filter is a rule that decides whether data may continue along a path. Together they let one scenario handle different cases, such as sending hot leads to sales and everyone else to a newsletter.
+
+This guide is for beginners building Make scenarios who want to handle "if this, then that" logic without creating a separate scenario for every case.
+
+## What is a router in Make?
+
+A router is a module that takes the incoming data and sends it down two or more routes. Each route has its own chain of modules. By default the data can travel down every route whose filter allows it, so one record can trigger several paths. Routes are numbered and checked in order, and you can add a fallback route for anything that matches no other path.
+
+## What is a filter in Make?
+
+A filter sits on the link between two modules. It sets a condition on the data, for example "budget is greater than a number" or "email contains a certain word". If the condition is true, the data continues. If not, that bundle stops there on that route. Filters can combine several conditions with AND and OR logic.
+
+## How do routers and filters work together?
+
+The router creates the paths and each filter decides who gets through. Think of a router as a junction and filters as the signs at each exit.
+
+1. A trigger receives a new lead.
+2. A router splits the scenario into three routes.
+3. Route one has a filter for high-budget leads and notifies sales.
+4. Route two has a filter for medium leads and adds them to a nurture sequence.
+5. The fallback route catches everything else and logs it in a sheet.
+
+![Flow showing a Make router splitting leads into routes with filters](/images/blog/make-routers-filters-explained/router-flow.webp)
+
+## When should you use a router instead of a filter alone?
+
+Use a filter alone when you want to stop data or continue it on one path. Use a router when different data needs different actions. If you find yourself copying a scenario and changing one condition, a router is probably the cleaner answer.
+
+## What do you need to set one up?
+
+- A Make account and a working trigger
+- Sample data so you can see the field names
+- A clear list of the cases and what should happen in each
+- A fallback plan for data that matches nothing
+
+## What are common mistakes?
+
+- Overlapping filters, so a record travels down two routes when you meant one.
+- Forgetting the fallback route, so unexpected data disappears.
+- Case-sensitive text matches. Text conditions can be case-sensitive, so test with real variations.
+- Empty fields. A filter on a missing value can behave differently than you expect, so test with incomplete records.
+- Too many routes in one scenario, which becomes hard to read. Split large logic into separate scenarios.
+
+Add error handling too. Read [error handling in Make scenarios: a practical guide](/blog/error-handling-make-scenarios) and compare platforms in [Zapier vs Make vs n8n](/blog/zapier-vs-make-vs-n8n-comparison).
+
+## How do you test it?
+
+Run the scenario once with sample data for each case. Open the execution to see which route each bundle took. Name each route and filter clearly, such as "High budget lead", so you can read the history later.
+
+## FAQ
+
+**Is the order of routes important?**
+
+Yes, Make checks routes in order and you can mark one as a fallback. Check Make's current documentation for how the fallback behaves in your scenario.
+
+**Can one record go down more than one route?**
+
+Yes, if it passes the filters on more than one. Write the filters so the routes do not overlap if you want only one path to run.
+
+**Do routers use more operations?**
+
+Each module that runs counts as operations, so more routes can mean more usage. Check your plan's current rules.
+
+Want help building a Make scenario with clean logic? [Book a free call](/book).

@@ -29,16 +29,16 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] What a free automation audit should cover | Consulting | Audit
 - [x] n8n webhooks explained for beginners | n8n | Webhooks
 - [x] How to automate YouTube to Shorts clips | Content | Video
-- [ ] Supabase vs Airtable for automation projects | Supabase | Airtable
-- [ ] How to document an automation so your team can maintain it | Automation | Handover
-- [ ] How much does business automation cost? What affects the price | Automation | Pricing
-- [ ] Claude API vs OpenAI for business automation | AI agents | LLMs
-- [ ] Automating appointment reminders to cut no-shows | Automation | No-shows
-- [ ] How to build an automation scorecard for your business | Automation | Scorecard
-- [ ] Make.com routers and filters explained | Make.com | Basics
-- [ ] How to automate Notion to WordPress publishing | n8n | Notion
-- [ ] AI for e-commerce support: order lookups and returns | E-commerce | Support
-- [ ] How to automate Telegram alerts from your workflows | n8n | Telegram
-- [ ] Webhooks vs APIs: what small business owners need to know | Automation | Basics
-- [ ] Prompt tips for reliable AI agents in n8n | n8n | Prompts
-- [ ] How to automate Google Calendar bookings with AI | AI agents | Calendar
+- [x] Supabase vs Airtable for automation projects | Supabase | Airtable
+- [x] How to document an automation so your team can maintain it | Automation | Handover
+- [x] How much does business automation cost? What affects the price | Automation | Pricing
+- [x] Claude API vs OpenAI for business automation | AI agents | LLMs
+- [x] Automating appointment reminders to cut no-shows | Automation | No-shows
+- [x] How to build an automation scorecard for your business | Automation | Scorecard
+- [x] Make.com routers and filters explained | Make.com | Basics
+- [x] How to automate Notion to WordPress publishing | n8n | Notion
+- [x] AI for e-commerce support: order lookups and returns | E-commerce | Support
+- [x] How to automate Telegram alerts from your workflows | n8n | Telegram
+- [x] Webhooks vs APIs: what small business owners need to know | Automation | Basics
+- [x] Prompt tips for reliable AI agents in n8n | n8n | Prompts
+- [x] How to automate Google Calendar bookings with AI | AI agents | Calendar

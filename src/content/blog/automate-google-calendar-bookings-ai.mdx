@@ -1,0 +1,78 @@
+---
+title: "How to automate Google Calendar bookings with AI"
+description: An AI agent can check Google Calendar availability and create bookings from a chat or form. Here is how the workflow works and how to keep it safe.
+date: 2026-12-22
+tags:
+  - AI agents
+  - Calendar
+  - n8n
+cover: /images/blog/automate-google-calendar-bookings-ai/cover.png
+draft: false
+---
+To automate Google Calendar bookings with AI, connect a chat, form or message channel to an automation platform such as n8n, let an AI agent collect the customer's details and preferred time, check your calendar for free slots and then create the event. A confirmation message closes the loop.
+
+This guide is for service businesses, coaches and consultants who want customers to book without back-and-forth messages.
+
+## How does an AI booking agent work with Google Calendar?
+
+The agent talks to the customer and collects the needed details. When it needs availability, it calls a tool that reads your Google Calendar. When the customer picks a time, it calls another tool that creates the event. The workflow then sends a confirmation and records the booking.
+
+## How do you build it, step by step?
+
+1. Choose the channel: website chat, SMS, WhatsApp or a form.
+2. Create a workflow in n8n or Make that receives each message.
+3. Connect Google Calendar with the right account and calendar.
+4. Add a tool that checks free times within your working hours.
+5. Give the AI agent a prompt with your services, durations and rules.
+6. Add a tool that creates the event with the customer's name, contact and service.
+7. Send a confirmation, and add a reminder step.
+8. Alert yourself if the calendar call fails.
+
+![Flow showing an AI agent checking Google Calendar availability and creating a booking](/images/blog/automate-google-calendar-bookings-ai/calendar-flow.webp)
+
+## Why not simply use a booking link?
+
+A booking link is simple and reliable, and it is often the best answer. An AI agent adds value when customers message you in free text, ask questions first or need help choosing a service. You can also combine them: the agent answers questions and then offers your booking link. Compare approaches in [how to build an AI appointment booking agent with Cal.com and n8n](/blog/ai-appointment-booking-agent-cal-com-n8n).
+
+## What rules should you set?
+
+- Only offer times within working hours and with enough buffer between appointments.
+- Confirm the date, time and time zone before creating an event.
+- Collect only the personal details you need.
+- Hand over to a person for unusual requests.
+- Never double-book. Check availability immediately before creating the event.
+
+## What do you need to set it up?
+
+- A Google account and calendar with a clear schedule
+- An automation platform such as n8n or Make
+- An AI model API key
+- A channel for customer messages
+- Written details of your services, lengths and policies
+
+George built a version of this for a client: the [missed call text back and AI booking agent](/work/missed-call-booking) reads Google Calendar availability and creates the booking, and suggests another time when a slot is taken.
+
+## What goes wrong most often?
+
+- Time zones. Store and show the time zone clearly.
+- The agent books a slot that was just taken. Re-check before creating.
+- Calendar permissions expire, so the tool stops working. Alert on failures.
+- The customer gives an unclear time such as "next Friday". Make the agent confirm the exact date.
+
+Check local rules on texting and data privacy before you contact customers by message.
+
+## FAQ
+
+**Can the agent reschedule and cancel too?**
+
+Yes, if you add tools for those actions. Start with booking only, then add changes once it works.
+
+**Does it work with calendars other than Google?**
+
+Yes. n8n and Make connect to other calendars, and Cal.com is a popular option. Check the current integrations.
+
+**Is the AI allowed to decide prices or discounts?**
+
+It is safer not to. Put prices in fixed text or a tool, and send exceptions to a person.
+
+Want a booking agent connected to your calendar? [Book a free call](/book).
