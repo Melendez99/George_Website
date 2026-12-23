@@ -1,0 +1,80 @@
+---
+title: "How to add a human handoff to an AI chatbot or agent"
+description: "How to set up a human handoff so an AI chatbot passes tricky or upset customers to a person, with clear triggers, context and a fallback."
+date: 2026-12-23
+tags:
+  - AI agents
+  - Handoff
+cover: /images/blog/ai-chatbot-human-handoff-small-business/cover.png
+draft: false
+---
+A human handoff is a rule that makes an AI chatbot stop replying and pass the conversation to a real person when a question is too sensitive, too complex or the customer asks for help. To set one up, you define clear triggers, send the person the full chat history, tell the customer what happens next, and give them a fallback if nobody answers. This guide is for small business owners using an AI agent for support, bookings or lead replies.
+
+## Why does an AI chatbot need a human handoff?
+
+An AI agent handles routine questions well, but it should not be the last word on everything. Complaints, refunds, medical or legal questions, and angry customers are the cases where a wrong answer costs the most. A handoff keeps the automation useful for the easy 80 percent of messages without putting your reputation at risk on the hard ones. It also builds trust, because customers can see there is a person behind the bot.
+
+## What should trigger a handoff?
+
+Start with a short list of triggers you can test, then add more as you read real conversations. Common triggers include:
+
+* The customer asks for a person, a manager or a call back.
+* The message mentions a complaint, a refund, a cancellation or a safety issue.
+* The agent has failed to answer the same question twice.
+* The customer's tone is clearly upset.
+* The topic is outside what the agent was told it can handle.
+
+You can detect most of these with simple keyword checks plus an instruction in the agent prompt, such as "if you are not sure, hand off". Keyword rules are predictable, while the agent's own judgment catches wording you did not list. Using both is a sensible default.
+
+## What information should the human receive?
+
+The person taking over should never have to ask the customer to repeat themselves. Send them the customer's name and contact details, the reason for the handoff, a short summary of the conversation and a link to the full transcript. A summary written by the AI saves reading time, but keep the transcript available so the person can check it. Send this to wherever your team already looks, such as a Slack channel, a Telegram chat, an email or your CRM task list.
+
+## What should the customer see during a handoff?
+
+The customer should get a clear message saying a person will follow up and roughly when. Do not promise a time you cannot meet. A line such as "I am passing this to the team, and someone will reply during opening hours" is honest and sets the right expectation. While the conversation is with a human, pause the agent for that contact so it does not keep replying over the top of your team.
+
+## What happens if nobody answers?
+
+Every handoff needs a fallback. Add a timer to the workflow: if nobody has replied after the time you choose, send a reminder to the team, then escalate to a second person. For after-hours messages, tell the customer when you reopen and log the request so it is first in the queue next morning. Without a fallback, a handoff can turn into a silent dead end, which is worse than no bot at all.
+
+## How it works: a simple handoff flow
+
+1. A customer message arrives through chat, WhatsApp, email or a web form.
+2. The workflow checks the message against your handoff triggers.
+3. If a trigger matches, the agent is paused for that contact and the AI writes a short summary.
+4. The summary, contact details and transcript link go to your team's channel or CRM.
+5. The customer gets a message explaining that a person will follow up.
+6. A timer reminds the team if no one replies, then escalates.
+
+![Flow diagram of a chatbot human handoff: message arrives, triggers checked, agent paused and summary written, team alerted, customer informed, timer escalates](/images/blog/ai-chatbot-human-handoff-small-business/handoff-flow.webp)
+
+## What you need before you build it
+
+* A written list of handoff triggers, starting with five or fewer.
+* A named person or team who receives handoffs, and their working hours.
+* A place to send alerts, such as Slack, Telegram, email or your CRM.
+* A way to pause the agent for one contact while a human is replying.
+* A reminder rule for unanswered handoffs.
+
+You can build this in n8n workflow automation, Make or a CRM with workflow features. If you are still deciding what your agent should do at all, my guide on [what an AI agent can do for a small business](/blog/what-is-an-ai-agent-small-business) is a good starting point.
+
+## FAQ
+
+**Will a human handoff make my chatbot less useful?**
+
+No. It makes the bot safer to leave running, because the hard cases go to a person while routine questions are still answered instantly. Most owners find they trust the automation more once a handoff exists.
+
+**How do I test that the handoff works?**
+
+Send test messages for each trigger, including an angry one and a request for a person. Check that the alert arrives with the right summary, that the agent stops replying and that the reminder fires if you leave it unanswered.
+
+**Do I have to tell customers they are talking to an AI?**
+
+It is good practice to say so, and some places have rules about it. Check your local rules on disclosure, messaging consent and data privacy before you launch.
+
+## Where to go next
+
+If you are planning a voice or chat assistant, see how I approach it in my guide to [building an AI receptionist for a small business](/blog/build-ai-receptionist-small-business).
+
+Want a handoff designed around how your team really works? [Book a call](/book) and we can map out the triggers together.
