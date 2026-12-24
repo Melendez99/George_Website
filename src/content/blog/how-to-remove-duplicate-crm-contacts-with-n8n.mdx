@@ -1,0 +1,69 @@
+---
+title: "How to find and merge duplicate CRM contacts automatically with n8n"
+description: Stop duplicate contacts from piling up in your CRM. Use n8n workflow automation to check new leads, match on email or phone, and merge safely.
+date: 2026-12-24
+tags:
+  - n8n
+  - CRM data
+  - Leads
+cover: /images/blog/how-to-remove-duplicate-crm-contacts-with-n8n/cover.png
+draft: false
+---
+To remove duplicate CRM contacts automatically, build an n8n workflow that checks every new lead against your existing contacts by email or phone number, then updates the match instead of creating a second record. Flag unclear matches for a person to review rather than merging them blindly.
+
+This guide is for small business owners and freelancers who use a CRM such as GoHighLevel, HubSpot or Airtable and want cleaner lead data without a manual cleanup every month.
+
+## Why do duplicate contacts happen in a CRM?
+
+Duplicates happen because leads arrive from several places: web forms, ad platforms, chat, imports and manual entry. Each source creates its own record, and the CRM does not always know they are the same person. The same person can also type their email slightly differently, or use a work address one time and a personal address the next.
+
+## Why do duplicates cause problems?
+
+Duplicates split one person's history across several records. A lead can get two follow-up emails, a sales rep can miss earlier notes, and your reports count one person twice. If you use lead follow-up automation, such as the setup in [how to automate lead follow-up with n8n](/blog/automate-lead-follow-up-n8n), duplicates can trigger the same sequence more than once.
+
+## How does the n8n duplicate check work, step by step?
+
+1. A trigger starts the workflow when a new lead arrives, usually through a webhook from your form or ad platform.
+2. A cleaning step lowercases the email, trims spaces and formats the phone number the same way every time.
+3. A search step asks your CRM for an existing contact with that email, then with that phone number.
+4. An IF node branches. If a match is found, the workflow updates that contact. If not, it creates a new one.
+5. If the match is only partial, for example the same name but a different email, the workflow sends an alert or adds a "review" tag instead of merging.
+6. Every decision is written to a log, such as a Google Sheet, so you can see what the workflow did.
+
+![Four step flow: clean the lead data, search the CRM for a match, branch on the result, update or create the contact](/images/blog/how-to-remove-duplicate-crm-contacts-with-n8n/dedupe-flow.webp)
+
+## Which fields should you match on?
+
+Email address is the safest first match, because it is usually unique to one person. Phone number is the second choice, once it is stored in one consistent format. Names alone are a weak match, since two different people can share a name. Match on exact values for automatic updates, and send fuzzy matches to a human.
+
+## Can you clean up duplicates that already exist?
+
+Yes, with a scheduled n8n workflow. It can read your contacts in batches, group them by cleaned email or phone, and list the groups that have more than one record. Start by exporting that list to a sheet and reviewing it yourself. Many CRMs have their own merge feature or API action, so check what yours supports before you automate the merge step. Back up your contacts before any bulk change.
+
+## What do you need to get started?
+
+- An n8n instance, self-hosted or on n8n Cloud
+- A CRM with a search or lookup option in its API or in its n8n node
+- A consistent way to receive new leads, such as a webhook
+- A sheet or database to keep a log of matches and merges
+- A person who reviews the flagged records each week
+
+## What should you watch out for?
+
+Merging is hard to undo, so automate the safe parts first: matching on exact email and updating the existing record. Keep partial matches for review. If your contacts include personal data, check your local data privacy rules before copying them into logs or sheets. For a wider look at what else to fix, see [what a free automation audit should cover](/blog/free-automation-audit-what-to-cover).
+
+## FAQ
+
+**Can n8n merge duplicate contacts in any CRM?**
+
+It depends on the CRM. n8n can search, update and create contacts in many CRMs through nodes or API calls, but the merge action itself is not available everywhere. Check your CRM's documentation first.
+
+**Should the workflow merge contacts automatically?**
+
+Only for exact matches, such as the same email address. For partial matches, tag the record and let a person decide, because a wrong merge is difficult to reverse.
+
+**How often should I check for duplicates?**
+
+Check every new lead as it arrives, and run a wider scan on a schedule that suits your volume, for example monthly. Review the log each time to confirm the rules still work.
+
+Want help tidying your lead data? [Book a free call](/book).
