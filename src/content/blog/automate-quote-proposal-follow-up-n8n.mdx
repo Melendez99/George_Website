@@ -1,0 +1,76 @@
+---
+title: "How to automate quote and proposal follow-up with n8n"
+description: Use n8n workflow automation to remind prospects about sent quotes, stop when they reply, and tell you when a quote is accepted. A simple setup guide.
+date: 2026-12-25
+tags:
+  - n8n
+  - Proposals
+  - Sales follow-up
+cover: /images/blog/automate-quote-proposal-follow-up-n8n/cover.png
+draft: false
+---
+To automate quote follow-up with n8n, log each sent quote in a table, let a scheduled workflow check which quotes are still unanswered, and send a short reminder after a set number of days. The workflow stops the moment the prospect replies or accepts, and it alerts you when a quote needs a personal call.
+
+This guide is for small business owners, agencies and freelancers who send quotes or proposals by email and lose track of who has not answered. It uses n8n workflow automation, but the same idea works in other tools.
+
+## Why do quotes go unanswered?
+
+Most quotes are not rejected. They are forgotten, buried in an inbox or waiting on someone else's approval. A short, polite reminder at the right moment often brings the conversation back. The problem is that remembering to send it is manual work, so it slips when you are busy.
+
+## What does the workflow actually do?
+
+It watches a list of open quotes and acts on each one by its age and status. Here is the flow in plain steps.
+
+1. You send a quote and add a row to a table with the prospect's name, email, quote amount, send date and a status of "sent". Airtable, Google Sheets or a CRM all work.
+2. An n8n schedule trigger runs once a day, at a time you choose.
+3. The workflow reads every row with the status "sent" and works out how many days have passed.
+4. If a quote reaches your first reminder day, n8n sends a short email and changes the status to "reminded 1".
+5. If it reaches your second reminder day, n8n sends a final nudge and marks it "reminded 2".
+6. When a reply arrives or the quote is accepted, the status changes to "replied" or "won" and the reminders stop.
+7. If no one answers after the last reminder, n8n messages you so you can decide whether to call.
+
+![Four step flow: log the quote, check unanswered quotes daily, send a reminder, stop on reply and alert you](/images/blog/automate-quote-proposal-follow-up-n8n/quote-follow-up-flow.webp)
+
+## How should the reminder emails be written?
+
+Keep them short, specific and easy to answer. Mention the quote by name, restate the next step, and offer one clear action such as replying yes or booking a call. Avoid pressure or invented deadlines. A plain message from you will usually land better than a stiff template. You can also use an AI model in n8n to draft a personalised line from the quote notes, but have it follow a fixed structure and review the output before you trust it with real prospects.
+
+## How does the workflow know someone replied?
+
+You need a signal. The simplest options are:
+
+- **Inbox trigger.** n8n watches your email and matches the sender to a row, then updates the status.
+- **Quote tool webhook.** If your proposal software can send a webhook on viewed, accepted or declined, n8n receives it and updates the row. See [n8n webhooks explained for beginners](/blog/n8n-webhooks-explained-beginners).
+- **Manual flag.** You tick a box in the table. It is the least automatic, but it works and is a good place to start.
+
+## What do you need to get started?
+
+- An n8n account, either cloud or self-hosted (see [n8n self-hosted vs n8n cloud](/blog/n8n-self-hosted-vs-cloud))
+- A table to log quotes, such as Airtable or Google Sheets
+- An email account connected to n8n for sending reminders
+- Your chosen reminder timing, for example after 3 and 7 days
+- A way to alert yourself, such as email or a chat message
+
+## What can go wrong, and how do you avoid it?
+
+The main risk is a reminder going to someone who already replied. Always check the status before sending, and update it the moment a reply arrives. Add a test mode that sends reminders only to your own address while you set things up. Also give the workflow an error alert so a failed run does not fail silently. If you collect or email personal data, check your local rules on email consent and data privacy first, and include a clear way to opt out.
+
+## How does this connect to your wider follow-up?
+
+Quote reminders fit alongside lead follow-up before the quote and payment steps after it. For the earlier stage, read [how to automate lead follow-up with n8n](/blog/automate-lead-follow-up-n8n). For what happens once a quote is accepted, see [Stripe payment automation with n8n](/blog/stripe-payment-automation-n8n).
+
+## FAQ
+
+**How many reminders should I send for a quote?**
+
+Two is a sensible starting point, for example one after a few days and a final one a few days later. Adjust to your sales cycle, and stop sooner if the prospect asks you to.
+
+**Will automated reminders look spammy?**
+
+Not if they are short, relevant and sent only to people who asked for a quote. Stop the sequence as soon as they reply, and avoid fake urgency.
+
+**Can I do this without code?**
+
+Yes. n8n's schedule, spreadsheet, email and condition nodes cover the whole flow without writing code, though a small expression helps with counting days.
+
+Want help setting up quote follow-up that fits how you sell? [Book a free call](/book).

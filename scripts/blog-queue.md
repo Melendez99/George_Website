@@ -45,3 +45,4 @@ Add new ideas at the bottom if the list runs low (target long-tail searches a sm
 - [x] How to back up your n8n workflows (and restore them) | n8n | Backups
 - [x] How to add a human handoff to an AI chatbot or agent | AI agents | Handoff
 - [x] How to find and merge duplicate CRM contacts automatically with n8n | n8n | CRM data
+- [x] How to automate quote and proposal follow-up with n8n | n8n | Proposals
