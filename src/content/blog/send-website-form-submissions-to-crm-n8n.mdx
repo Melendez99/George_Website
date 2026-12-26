@@ -1,0 +1,76 @@
+---
+title: "How to send website form submissions to your CRM with n8n"
+description: Use n8n workflow automation to send website form entries to your CRM, avoid duplicates, alert you to new leads and confirm receipt to the visitor.
+date: 2026-12-26
+tags:
+  - n8n
+  - Forms
+  - CRM
+cover: /images/blog/send-website-form-submissions-to-crm-n8n/cover.png
+draft: false
+---
+To send website form submissions to your CRM with n8n, point the form at an n8n webhook, check and tidy the data, look for an existing contact, then create or update the record and notify you. The visitor can get an automatic confirmation at the same time, so no enquiry sits unseen in an inbox.
+
+This guide is for small business owners, agencies and freelancers whose website form emails them a message that someone then copies into a CRM by hand. It uses n8n workflow automation, and the same pattern works with most CRMs and form tools.
+
+## Why move form entries into a CRM automatically?
+
+Manual copying is slow and easy to forget, and a lead that is not in the CRM does not get follow-up. An automatic flow puts every enquiry in one place within seconds, with the same fields filled in each time. That gives you a reliable list to work from and a trigger for later steps such as reminders and lead follow-up.
+
+## How does the workflow work?
+
+It receives the form data, cleans it, matches it against your contacts and writes the result to your CRM. Here are the steps.
+
+1. A visitor submits the form on your website.
+2. The form sends the entry to an n8n webhook, or your form tool triggers n8n directly.
+3. n8n checks that the required fields are present and tidies them, for example trimming spaces and lowercasing the email.
+4. n8n searches your CRM for a contact with the same email address.
+5. If one exists, n8n updates it and adds a note. If not, it creates a new contact with the form details and a source label such as "website form".
+6. n8n alerts you by email or chat, and can send the visitor a short confirmation.
+7. If any step fails, an error workflow messages you so the lead is not lost.
+
+![Four step flow: form submitted, data checked and cleaned, contact created or updated in the CRM, you are alerted](/images/blog/send-website-form-submissions-to-crm-n8n/form-to-crm-flow.webp)
+
+## How does n8n receive the form data?
+
+The usual way is a webhook, which is a web address that n8n gives you and that accepts data sent to it. Many form tools and website builders can post a submission to a webhook URL. Test the connection with a real submission and check the fields n8n receives. If you are new to the idea, read [n8n webhooks explained for beginners](/blog/n8n-webhooks-explained-beginners).
+
+## How do you avoid duplicate contacts?
+
+Search by email before you create anything. If the search finds a match, update that record instead of adding a second one. People often submit twice or come back months later, so this step matters. If your CRM already has duplicates, see [how to find and merge duplicate CRM contacts with n8n](/blog/how-to-remove-duplicate-crm-contacts-with-n8n).
+
+## What should you check before saving the data?
+
+Check that the email looks valid, that required fields are not empty and that the message is not obvious spam. A hidden "honeypot" field in the form, which real visitors never fill in, is a simple way to catch bots. Entries that fail the checks can go to a separate review list instead of your CRM.
+
+## What do you need to get started?
+
+- An n8n account, cloud or self-hosted (see [n8n self-hosted vs n8n cloud](/blog/n8n-self-hosted-vs-cloud))
+- A website form that can send to a webhook, or a form tool with an n8n integration
+- A CRM or table that n8n can connect to, such as HubSpot, GoHighLevel or Airtable
+- An email or chat account for alerts and confirmations
+- A list of the fields you want stored, with names that match your CRM
+
+## What can go wrong?
+
+The common problems are field names that do not match, forms that change without the workflow being updated, and silent failures. Keep a test mode that writes to a test list, and add an error alert. Because the form collects personal data, add a short privacy notice and check your local rules on data protection and email consent before you send marketing messages.
+
+## What happens after the lead is in the CRM?
+
+The record is the start of your follow-up. You can score the lead, assign it to someone or start a reminder sequence. For the next step, read [how to automate lead follow-up with n8n](/blog/automate-lead-follow-up-n8n).
+
+## FAQ
+
+**Can n8n connect to any website form?**
+
+Most forms that can send data to a webhook URL will work, and many form tools have direct n8n nodes. Check what your form tool supports and test with a real entry.
+
+**Do I need a paid CRM for this?**
+
+No. A spreadsheet or Airtable base can act as a simple CRM, and n8n can write to it the same way. You can move to a larger CRM later.
+
+**Will this slow down my website?**
+
+The form only sends the entry to n8n, and the work happens afterwards in the background. Your visitor sees the normal thank-you message.
+
+Want help connecting your forms to your CRM? [Book a free call](/book).
